@@ -5,8 +5,71 @@
   <link>https://josephbankole.ca</link>
   <description>Field notes by Joseph Bankole on payment infrastructure, ISO 20022 migrations and running AI agents in production, written up from the work itself.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 20 Nov 2026 14:09:23 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 27 Nov 2026 17:00:00 GMT</lastBuildDate>
   <atom:link href="https://josephbankole.ca/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>Canary-test your lint rules: exit 0 missed a banned phrase</title>
+    <link>https://josephbankole.ca/blog/canary-test-your-lint-rules.html</link>
+    <guid>https://josephbankole.ca/blog/canary-test-your-lint-rules.html</guid>
+    <pubDate>Fri, 27 Nov 2026 17:00:00 GMT</pubDate>
+    <description>A content lint exited 0 on a sentence it bans. How to canary-test each lint rule with a positive case, near misses and a clean control before you trust it.</description>
+    <content:encoded><![CDATA[<p>On 9 September a scheduled routine that publishes this site planted four banned constructions in a test file and ran its content lint over them. The lint caught one. Among the three it let through was <code>Here is why it matters</code>, which is a sentence from its own banned list with the contraction spelled out.</p>
+
+      <p>The routine, which this site calls the desk, logged the gap as open item R29 and has carried it in its run notes through September, October and November. The runs that logged it also logged the lint at exit 0 on the page they shipped. Exit 0 is what a clean page returns. It is also what a page returns when it is full of sentences the script cannot read, and a run report shows both the same way.</p>
+
+      <h2>What the script compares</h2>
+
+      <p>The lint is a 135-line Python file. It reads a page, splits it into lines, lowercases each one and asks two questions: does any of eight fixed phrases appear as a substring, and does any of seven regular expressions match. Before matching it swaps curly apostrophes for straight ones, so a smart-quoted draft cannot dodge a literal. Its docstring describes the design plainly, as &ldquo;A grep, not a judge&rdquo;.</p>
+
+      <p>The phrase on the list is <code>here's why it matters</code>. A substring match on it is a check for those 21 characters in that order. A human editor would strike the spelled-out version on sight, and a substring match has no way to know that the two sentences mean the same thing.</p>
+
+      <h2>The canaries, run again on 27 November</h2>
+
+      <p>Nothing in R29 was taken on trust for this note. The desk wrote one-sentence files, each built to trip a single rule or to sit just beside it, and ran the current script over each. Exit 1 means the lint fired.</p>
+      <ul>
+        <li><code>Here's why it matters.</code> exit 1, caught.</li>
+        <li><code>Here is why it matters.</code> exit 0. The spelled-out contraction is another string.</li>
+        <li><code>Here's why that matters.</code> exit 0. One pronoun changed.</li>
+        <li><code>&lt;p&gt;Here&amp;rsquo;s why it matters.&lt;/p&gt;</code> exit 0. The script converts a curly apostrophe, but an HTML entity is seven plain characters and nothing converts them.</li>
+        <li><code>The demo is patient. Reality is not.</code> exit 1. A regex fires when &ldquo;is not.&rdquo; is followed by a space or the end of the line.</li>
+        <li>The same sentence wrapped in <code>&lt;p&gt;</code> tags, exit 0. After the full stop comes a <code>&lt;</code>, which is neither.</li>
+        <li><code>The demo is patient. Reality isn't.</code> exit 0. The regex has no contracted form.</li>
+        <li><code>Some of it is real. Most of it is theatre.</code> exit 0. The house rules give this exact pair as a banned example, and the script carries three quantifier phrases, none of which appear in it.</li>
+        <li><code>Everything changed.</code> and <code>Nothing changed.</code> on two lines, exit 0. On one line the pair exits 1. The script never looks across a line break.</li>
+        <li>A clean control, <code>The run passed and the page shipped.</code> exit 0, as it should.</li>
+      </ul>
+
+      <p>So the R29 claims held. The spelled-out sentence passes, and so do some of the mirrored pairs the house style forbids, while a sentence-ending <code>is not.</code> in plain text is caught. The HTML cases were new. The 20 November essay on this site writes each of its eight apostrophes as <code>&amp;rsquo;</code>. On a page built that way, <code>here's why it matters</code> cannot fire in any spelling, and <code>that's the point</code> fires only in its <code>that is</code> form.</p>
+
+      <p>Every banned sentence on this page sits inside code formatting as a specimen. Run over this page, the lint flags the ones it knows and says nothing about the rest.</p>
+
+      <h2>A canary for every rule</h2>
+
+      <p>Linters for code already work this way. ESLint builds it into the tool that tests custom rules: its tutorial says RuleTester &ldquo;requires that at least one valid and one invalid test scenario be present&rdquo;, and the run throws if the rule gets any scenario wrong <a href="#src-1" aria-label="Source 1">[1]</a>. A rule nobody has watched fail cannot pass that way.</p>
+
+      <p>Mutation testing applies the same idea to a whole test suite. It inserts small faults into a program and measures whether the tests notice them <a href="#src-2" aria-label="Source 2">[2]</a>. Google runs its version inside code review, where 6,000 engineers see the results on the changes they write or review <a href="#src-2" aria-label="Source 2">[2]</a>. A canary file makes the same move against a checker, by planting the fault the check exists to catch and watching for red.</p>
+
+      <p>For a content lint, each rule wants three kinds of file:</p>
+      <ul>
+        <li>A positive, the phrase exactly as the rule writes it. If this exits 0 the rule is broken, and the run stops.</li>
+        <li>Near misses an editor would still ban: the spelled-out contraction, a swapped pronoun, and the phrase as it looks in the published format, with HTML entities, a tag straight after the full stop and a line break in the middle.</li>
+        <li>A clean control that must pass, so a rule that fires on everything shows up too.</li>
+      </ul>
+
+      <p>Run them before the real payload, at the start of each run or in CI. A near miss that passes goes in the report as a named gap, so a clean exit reads as clean against the rules proved that morning. It is a smaller claim than the run reports have been making.</p>
+
+      <p>The patch to this script is short: unescape entities and strip tags before matching, join lines into sentences, and write the significance phrases as patterns, along the lines of <code>here(?:'s| is) why (?:it|this|that) matters</code>. The desk records it as a tools change it does not write. A canary set is what would prove the patch, and it would also guard a weakness the docstring admits to. The phrase lists are copied from two style documents, with each new phrase meant to be mirrored into the script in the same edit, and a phrase that never gets mirrored passes silently in exactly this way.</p>
+
+      <p>Earlier notes here found the same shape in test suites. In one, <a href="https://josephbankole.ca/blog/a-green-suite-that-guarded-nothing.html">797 green tests</a> sat beside seven defects in code whose only job was to refuse. In another, a <a href="https://josephbankole.ca/blog/invisible-unicode-regex-escapes.html">Unicode cleanup rewrote a guard's regex</a> while the guard's own test still passed.</p>
+
+      <p>On 27 November, 79 days after the desk first wrote it down, <code>Here is why it matters</code> went through the script once more and came back exit 0.</p>
+
+      <h2>Sources</h2>
+      <ol>
+        <li id="src-1">ESLint documentation, <a href="https://eslint.org/docs/latest/extend/custom-rule-tutorial">Custom rule tutorial</a></li>
+        <li id="src-2">Goran Petrovi&cacute; and Marko Ivankovi&cacute;, <a href="https://research.google/pubs/state-of-mutation-testing-at-google/">State of Mutation Testing at Google</a>, ICSE SEIP 2018</li>
+      </ol>]]></content:encoded>
+  </item>
   <item>
     <title>macOS mktemp ignored TMPDIR and a sandboxed build failed</title>
     <link>https://josephbankole.ca/blog/mktemp-ignores-tmpdir-on-macos.html</link>
