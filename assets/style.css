@@ -265,7 +265,7 @@ h2 {
   font-size: var(--t-h2); line-height: 1.1; letter-spacing: -.02em;
 }
 h2 em { font-style: italic; color: var(--ink); }
-.sec-head h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
+.sec-head h1, .sec-head h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
 .sec-head p { color: var(--ink-dim); margin-top: 18px; max-width: var(--measure); }
 
 /* ---- prose (about, articles) ---- */
@@ -730,7 +730,7 @@ body::after { background: radial-gradient(circle, rgba(254,196,11,.10), transpar
 .nav-links a[aria-current="page"] { color: var(--accent); }
 
 /* display type: Anton caps, skewed like the kit's logo and thumbnails */
-.hero-band .hero-h, .article-head h1, .sec-head h2, .page-body > .wrap > h2, .bignum {
+.hero-band .hero-h, .article-head h1, .sec-head h1, .sec-head h2, .page-body > .wrap > h2, .bignum {
   font-family: var(--display); font-weight: 400;
   text-transform: uppercase; letter-spacing: .005em;
   /* Anton has no italic; the browser synthesises the slant per glyph (a transform on
@@ -739,8 +739,8 @@ body::after { background: radial-gradient(circle, rgba(254,196,11,.10), transpar
 }
 .hero-band .hero-h { line-height: 1.02; max-width: 17ch; text-shadow: 3px 3px 0 var(--ground-deep), 5px 5px 0 var(--accent); }
 .article-head h1 { line-height: 1.04; text-shadow: 1px 1px 0 var(--ground-deep), 3px 3px 0 var(--accent); }
-.hero-band .hero-h em, .sec-head h2 em, h2 em { font-style: inherit; font-synthesis: style; color: var(--accent); }
-.sec-head h2 { line-height: 1.05; }
+.hero-band .hero-h em, .sec-head h1 em, .sec-head h2 em, h2 em { font-style: inherit; font-synthesis: style; color: var(--accent); }
+.sec-head h1, .sec-head h2 { line-height: 1.05; }
 /* titles in lists and inside prose: Oswald, upright, mixed case */
 .post-row .ttl, .card h3, .project h3, .prose h2, .prose h3 {
   font-family: var(--serif); font-weight: 500; letter-spacing: 0;
