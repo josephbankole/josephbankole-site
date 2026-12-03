@@ -1,6 +1,8 @@
 /* ============================================================
    josephbankole.ca — brand stylesheet
-   Palette: ARCHV pair 1, Archive Navy #1E223D / Signal Orange #F54F1B
+   Palette (since 3 Dec 2026): @jobankole kit, Deep Navy #04123F / Honey Gold
+   #FEC40B. See the brand layer at the foot of this file. Earlier:
+   ARCHV pair 1, Archive Navy #1E223D / Signal Orange #F54F1B
    (BRAND-COLORS.md, canon D-2026-08-09b, rule 6). The legacy navy /
    cream / gold four is retired.
 
@@ -688,3 +690,120 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   letter-spacing:.01em;
 }
 .prose p.credit a{color:inherit;text-decoration:underline;text-underline-offset:2px;}
+
+/* ============================================================
+   @JOBANKOLE BRAND LAYER (founder, 3 Dec 2026)
+   "Upgrade the site's colours and branding to match the @jobankole
+   brand kit": Honey Gold #FEC40B on Deep Navy #04123F, white third;
+   the JB slate logo; Anton caps skewed 10 degrees for display type
+   (the kit's italic system for everything outside a video), Oswald
+   spaced caps for labels, Inter Tight kept for reading. The kit's
+   serif (Cinzel) is for in-video graphics only, so it is not used here.
+   Kit: ~/Movies/Podcast/_clipdesk/design/jb-brand-kit/BRAND-SHEET.png
+
+   Contrast, measured: ink #F5F2F3 on #04123F 16.6:1; gold #FEC40B on
+   #04123F 10.9:1, so gold may now carry small text; navy on gold
+   (button labels) 10.9:1.
+   This block overrides the tokens above; it is last on purpose.
+   ============================================================ */
+:root {
+  --ground: #04123F;
+  --ground-deep: #020A26;
+  --ground-soft: #0B1D55;
+  --accent: #FEC40B;
+  --accent-soft: rgba(254, 196, 11, 0.55);
+  --accent-faint: rgba(254, 196, 11, 0.14);
+  --display: 'Anton', 'Oswald', Impact, 'Arial Narrow', sans-serif;
+  --serif: 'Oswald', 'Arial Narrow', system-ui, sans-serif;
+  --mono: 'Oswald', 'Arial Narrow', system-ui, sans-serif;
+}
+body::after { background: radial-gradient(circle, rgba(254,196,11,.10), transparent 62%); }
+.nav { background: rgba(2,10,38,.92); }
+.btn { font-family: var(--mono); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.btn:hover { box-shadow: 0 8px 28px rgba(254,196,11,.22); }
+
+/* the JB slate mark */
+.brand { font-family: var(--display); letter-spacing: .04em; font-size: 18px; gap: 12px; }
+.brand-mark { width: 40px; height: auto; flex: none; }
+.footmark { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); letter-spacing: .04em; }
+.footmark .brand-mark { width: 32px; }
+.nav-links a[aria-current="page"] { color: var(--accent); }
+
+/* display type: Anton caps, skewed like the kit's logo and thumbnails */
+.hero-band .hero-h, .article-head h1, .sec-head h2, .page-body > .wrap > h2, .bignum {
+  font-family: var(--display); font-weight: 400;
+  text-transform: uppercase; letter-spacing: .005em;
+  /* Anton has no italic; the browser synthesises the slant per glyph (a transform on
+     the block staircased every wrapped line) */
+  font-synthesis: style; font-style: italic;
+}
+.hero-band .hero-h { line-height: 1.02; max-width: 17ch; text-shadow: 3px 3px 0 var(--ground-deep), 5px 5px 0 var(--accent); }
+.article-head h1 { line-height: 1.04; text-shadow: 1px 1px 0 var(--ground-deep), 3px 3px 0 var(--accent); }
+.hero-band .hero-h em, .sec-head h2 em, h2 em { font-style: inherit; font-synthesis: style; color: var(--accent); }
+.sec-head h2 { line-height: 1.05; }
+/* titles in lists and inside prose: Oswald, upright, mixed case */
+.post-row .ttl, .card h3, .project h3, .prose h2, .prose h3 {
+  font-family: var(--serif); font-weight: 500; letter-spacing: 0;
+}
+.project h3 { font-size: 1.7rem; text-transform: uppercase; letter-spacing: .02em; }
+.prose blockquote { font-family: var(--grotesque); }
+.index, .crumbs, .article-meta, .post-row .date, .credrow span, .nav-links a { letter-spacing: .14em; }
+
+/* project tiles: app icons are squares with the iOS corner */
+.logo-tile { width: 96px; height: 96px; flex: none; border-radius: 22px; overflow: hidden; background: var(--ground-soft); box-shadow: 0 0 0 1px var(--ink-hair); }
+.logo-tile img { width: 100%; height: 100%; object-fit: cover; }
+.logo-tile--jb { border-radius: 50%; }
+
+/* About page */
+.portrait--page { width: 128px; height: 128px; border-radius: 50%; object-fit: cover; margin: 6px 0 22px; border: 3px solid var(--accent); }
+.page-body { padding: clamp(32px, 5vw, 64px) 0; }
+.page-body > .wrap > h2 { font-size: var(--t-h2); margin-bottom: 22px; }
+.elsewhere { margin-top: 0; }
+
+/* Film & TV page */
+.film-mark { width: 120px; height: auto; margin: 4px 0 20px; }
+.film-videos { padding-bottom: 12px; }
+.postlist:has(.post-row) + .film-empty { display: none; }
+.hub-note { color: var(--ink-dim); margin-top: 8px; }
+
+/* video cards, ported from thearchv.ca's video block */
+.videos { margin-top: 28px; }
+.videos__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.videos__head h2 { font-family: var(--display); text-transform: uppercase; font-weight: 400; font-size: var(--t-h2); font-synthesis: style; font-style: italic; }
+.videos__more { font-family: var(--mono); font-size: var(--t-small); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+.videos__group + .videos__group { margin-top: 36px; }
+.videos__label { font-family: var(--mono); font-weight: 500; font-size: var(--t-label); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+.videos__list--long { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 22px; }
+.videos__list--shorts { display: flex; gap: 16px; overflow-x: auto; overflow-y: hidden; padding-bottom: 10px; scroll-snap-type: x proximity; }
+.video-card { display: flex; flex-direction: column; min-width: 0; }
+.videos__list--shorts .video-card { flex: 0 0 11.5rem; scroll-snap-align: start; }
+.video-card__link { display: block; color: inherit; }
+.video-card__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.video-card__media { display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ground-soft); border: 1px solid var(--ink-hair); border-radius: var(--r-md); }
+.video-card--shorts .video-card__media { aspect-ratio: 9 / 16; }
+.video-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--ease); }
+.video-card__link:hover .video-card__media img { transform: scale(1.03); }
+.video-card__play { position: absolute; right: .6rem; bottom: .6rem; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--accent); box-shadow: 0 2px 10px rgba(0,0,0,.45); }
+.video-card__play::after { content: ''; position: absolute; top: 50%; left: 50%; margin: -.4rem 0 0 -.22rem; border-style: solid; border-width: .4rem 0 .4rem .62rem; border-color: transparent transparent transparent var(--ground-deep); }
+.video-card__body { display: block; padding-top: .7rem; }
+.video-card__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-family: var(--serif); font-weight: 500; font-size: 1.05rem; line-height: 1.3; color: var(--ink); }
+.video-card--shorts .video-card__title { font-size: .92rem; -webkit-line-clamp: 4; }
+.video-card__link:hover .video-card__title { color: var(--accent); }
+.video-card__date { display: block; margin-top: .35rem; font-family: var(--mono); font-size: var(--t-label); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); }
+.video-card.is-playing .video-card__media { display: none; }
+.video-card__player { position: relative; aspect-ratio: 16 / 9; min-width: 200px; min-height: 200px; scroll-margin-top: 6rem; background: #000; border: 1px solid var(--ink-hair); }
+.video-card--shorts .video-card__player { aspect-ratio: 9 / 16; }
+.video-card__player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-card__close { align-self: flex-start; margin-top: .6rem; padding: .45em .8em; border: 1px solid var(--ink-rule); border-radius: 2px; background: var(--ground-soft); font-family: var(--mono); font-size: var(--t-label); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); cursor: pointer; }
+.video-card__close:hover { border-color: var(--accent); }
+.video-card--long.is-playing { grid-column: 1 / -1; }
+.videos__list--shorts .video-card.is-playing { flex-basis: 18.75rem; max-width: 82vw; }
+@media (max-width: 900px) { .videos__list--long { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .videos__list--long { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .videos__list--shorts .video-card { flex-basis: 9.5rem; }
+  .hero-band .hero-h { text-shadow: 2px 2px 0 var(--ground-deep), 3px 3px 0 var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) { .video-card__media img { transition: none; } }
+.article-head .hero-cta { margin-top: 26px; }
+.article-head .credrow { margin-top: 26px; }

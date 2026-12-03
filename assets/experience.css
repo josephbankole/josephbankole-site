@@ -95,12 +95,12 @@
 .rail-fill {
   position: absolute; inset: 0; background: var(--accent);
   transform: scaleX(var(--p)); transform-origin: left;
-  box-shadow: 0 0 14px rgba(245,79,27,.45);
+  box-shadow: 0 0 14px rgba(254,196,11,.45);
 }
 .rail-pulse {
   position: absolute; top: 50%; left: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px;
   border-radius: 50%; background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-faint), 0 0 22px 4px rgba(245,79,27,.55);
+  box-shadow: 0 0 0 4px var(--accent-faint), 0 0 22px 4px rgba(254,196,11,.55);
   will-change: transform;
 }
 

@@ -1,0 +1,198 @@
+{
+  "schema": "jb-videos/1",
+  "fetchedAt": "2026-12-03T17:40:51Z",
+  "channel": "https://www.youtube.com/@jobankole",
+  "long": [
+    {
+      "id": "EY353i_Mrbg",
+      "title": "Sinners Is My Film of the Decade: Ryan Coogler, Michael B. Jordan and 3 Reasons Why",
+      "published": "2026-12-03T17:00:01+00:00",
+      "url": "https://www.youtube.com/watch?v=EY353i_Mrbg",
+      "thumb": "/assets/videos/EY353i_Mrbg.webp",
+      "thumbWidth": 800,
+      "thumbHeight": 450
+    },
+    {
+      "id": "228NZ7bxK8I",
+      "title": "VisionQuest: What Makes Vision Human? Then Avengers: Doomsday and Robert Pattinson as James Bond",
+      "published": "2026-11-26T17:00:27+00:00",
+      "url": "https://www.youtube.com/watch?v=228NZ7bxK8I",
+      "thumb": "/assets/videos/228NZ7bxK8I.webp",
+      "thumbWidth": 800,
+      "thumbHeight": 450
+    },
+    {
+      "id": "bL1McxOmCBs",
+      "title": "Is Loki the real lead of Avengers: Doomsday? Wanda, Doctor Doom and a tribute to Sir Patrick Stewart",
+      "published": "2026-11-24T17:00:42+00:00",
+      "url": "https://www.youtube.com/watch?v=bL1McxOmCBs",
+      "thumb": "/assets/videos/bL1McxOmCBs.webp",
+      "thumbWidth": 800,
+      "thumbHeight": 450
+    },
+    {
+      "id": "phU5fssf2NA",
+      "title": "Is Tom Cruise's Digger Actually Good? Our Spoiler Review, Then Godzilla Minus Zero and Knives Out",
+      "published": "2026-11-19T17:00:01+00:00",
+      "url": "https://www.youtube.com/watch?v=phU5fssf2NA",
+      "thumb": "/assets/videos/phU5fssf2NA.webp",
+      "thumbWidth": 800,
+      "thumbHeight": 450
+    },
+    {
+      "id": "7b1LEoZBN-k",
+      "title": "Loki, Thor and Franklin Richards: what Avengers: Doomsday could take from Hickman's Secret Wars",
+      "published": "2026-11-17T17:00:01+00:00",
+      "url": "https://www.youtube.com/watch?v=7b1LEoZBN-k",
+      "thumb": "/assets/videos/7b1LEoZBN-k.webp",
+      "thumbWidth": 800,
+      "thumbHeight": 450
+    },
+    {
+      "id": "_g-qbm_OMiA",
+      "title": "Why Robert Downey Jr. has to be Doctor Doom, and who stands with him in Avengers: Doomsday",
+      "published": "2026-11-12T17:00:02+00:00",
+      "url": "https://www.youtube.com/watch?v=_g-qbm_OMiA",
+      "thumb": "/assets/videos/_g-qbm_OMiA.webp",
+      "thumbWidth": 800,
+      "thumbHeight": 450
+    },
+    {
+      "id": "33lhUYTRex8",
+      "title": "Infinity War or Multiverse of Madness? Our favourite Marvel movies before Avengers: Doomsday",
+      "published": "2026-11-10T17:00:33+00:00",
+      "url": "https://www.youtube.com/watch?v=33lhUYTRex8",
+      "thumb": "/assets/videos/33lhUYTRex8.webp",
+      "thumbWidth": 800,
+      "thumbHeight": 450
+    },
+    {
+      "id": "O7BMf-zEQNo",
+      "title": "The Odyssey, Dune: Part Three and Godzilla Minus One, Plus Our Favourite Films of All Time",
+      "published": "2026-11-05T17:00:18+00:00",
+      "url": "https://www.youtube.com/watch?v=O7BMf-zEQNo",
+      "thumb": "/assets/videos/O7BMf-zEQNo.webp",
+      "thumbWidth": 800,
+      "thumbHeight": 450
+    },
+    {
+      "id": "PH75eFwil7k",
+      "title": "You Can See Everything: The $7M Elizabeth Holmes Film That Outgrossed Tom Cruise's Digger",
+      "published": "2026-11-03T17:00:00+00:00",
+      "url": "https://www.youtube.com/watch?v=PH75eFwil7k",
+      "thumb": "/assets/videos/PH75eFwil7k.webp",
+      "thumbWidth": 800,
+      "thumbHeight": 450
+    }
+  ],
+  "shorts": [
+    {
+      "id": "akhoUpmqdwY",
+      "title": "Loki replaces Molecule Man in Avengers: Doomsday? A Secret Wars theory",
+      "published": "2026-12-03T15:00:02+00:00",
+      "url": "https://www.youtube.com/shorts/akhoUpmqdwY",
+      "thumb": "/assets/videos/akhoUpmqdwY.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "vIVjRGo44aA",
+      "title": "Marvel movies lately feel kind of redundant, and I keep coming back to Multiverse of Madness",
+      "published": "2026-12-02T15:00:21+00:00",
+      "url": "https://www.youtube.com/shorts/vIVjRGo44aA",
+      "thumb": "/assets/videos/vIVjRGo44aA.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "IcTfN-ZUJAg",
+      "title": "Thor and Loki in Avengers: Doomsday, and why I'd love Thor to be proud of Loki",
+      "published": "2026-11-30T15:00:11+00:00",
+      "url": "https://www.youtube.com/shorts/IcTfN-ZUJAg",
+      "thumb": "/assets/videos/IcTfN-ZUJAg.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "MQJSMd93FaM",
+      "title": "Tom Cruise's speech in Digger (2026): are we part of the problem?",
+      "published": "2026-11-27T13:30:15+00:00",
+      "url": "https://www.youtube.com/shorts/MQJSMd93FaM",
+      "thumb": "/assets/videos/MQJSMd93FaM.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "bkKecn8GFa0",
+      "title": "Is Franklin Richards the most powerful Marvel character going into Avengers: Doomsday?",
+      "published": "2026-11-25T13:30:26+00:00",
+      "url": "https://www.youtube.com/shorts/bkKecn8GFa0",
+      "thumb": "/assets/videos/bkKecn8GFa0.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "ANdnd7jqUSE",
+      "title": "Can Dune: Part Three win Best Picture like The Lord of the Rings: The Return of the King did?",
+      "published": "2026-11-23T17:00:34+00:00",
+      "url": "https://www.youtube.com/shorts/ANdnd7jqUSE",
+      "thumb": "/assets/videos/ANdnd7jqUSE.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "I8Fjo2r0ZDs",
+      "title": "Loki in Avengers: Doomsday has to be a core character, because he holds the multiverse together",
+      "published": "2026-11-20T17:00:36+00:00",
+      "url": "https://www.youtube.com/shorts/I8Fjo2r0ZDs",
+      "thumb": "/assets/videos/I8Fjo2r0ZDs.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "z2vd3Va0XJA",
+      "title": "Ultron is definitely like Grok, Vision is Claude: Marvel's AI characters as real chatbots",
+      "published": "2026-11-18T17:00:24+00:00",
+      "url": "https://www.youtube.com/shorts/z2vd3Va0XJA",
+      "thumb": "/assets/videos/z2vd3Va0XJA.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "eKRzX3a_iGs",
+      "title": "Should Benedict Cumberbatch's Doctor Strange stand with Doctor Doom in Avengers: Doomsday?",
+      "published": "2026-11-16T17:00:21+00:00",
+      "url": "https://www.youtube.com/shorts/eKRzX3a_iGs",
+      "thumb": "/assets/videos/eKRzX3a_iGs.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "33gRakrlU4c",
+      "title": "VisionQuest finale: Robert Downey Jr.'s Doctor Doom tells Wanda Maximoff her powers will be his",
+      "published": "2026-11-13T17:00:07+00:00",
+      "url": "https://www.youtube.com/shorts/33gRakrlU4c",
+      "thumb": "/assets/videos/33gRakrlU4c.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "r2nPWMMU3hI",
+      "title": "Montreal to Banff: From City Life to Wild Beauty | Part 10 |",
+      "published": "2026-06-30T08:40:43+00:00",
+      "url": "https://www.youtube.com/shorts/r2nPWMMU3hI",
+      "thumb": "/assets/videos/r2nPWMMU3hI.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "i41Jq_Xa8_g",
+      "title": "Montreal to Banff: From City Life to Wild Beauty | Part 9 |",
+      "published": "2026-06-30T08:40:31+00:00",
+      "url": "https://www.youtube.com/shorts/i41Jq_Xa8_g",
+      "thumb": "/assets/videos/i41Jq_Xa8_g.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    }
+  ]
+}

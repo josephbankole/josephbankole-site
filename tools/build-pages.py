@@ -174,6 +174,15 @@ SUBSCRIBE_HEADING = "@thearchv.ai on Threads"
 SUBSCRIBE_COPY = "One AI story most days, with its sources named."
 SUBSCRIBE_BUTTON = "Follow on Threads"
 
+# Film & TV (founder, 3 Dec 2026): a tab of its own, with the @jobankole channel's
+# videos on the page and the film and TV articles the site desk writes. Film pages
+# end on the channel, not on Threads.
+JOBANKOLE_YT = "https://www.youtube.com/@jobankole"
+ARCHV_YT = "https://www.youtube.com/@thearchvca"
+FILM_SUBSCRIBE_HEADING = "Jo Bankole on YouTube"
+FILM_SUBSCRIBE_COPY = "Long-form episodes on one film or series at a time, and a Short most days."
+FILM_SUBSCRIBE_BUTTON = "Watch on YouTube"
+
 # What a waitlist call to action looks like in HTML. Lower-cased substrings.
 # The bare word is not on the list: news prose uses it about other companies'
 # product waitlists, and the homepage describes a product taking a pilot
@@ -268,9 +277,10 @@ def fix_count_breaches(text: str, double_count_only: bool = False) -> list[str]:
 
 
 FONTS = (
-    "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,"
-    "300..500;1,9..144,300..500&family=Inter+Tight:wght@400..600&"
-    "family=IBM+Plex+Mono:wght@400;500&display=swap"
+    # @jobankole brand kit (3 Dec 2026): Anton for display, Oswald for labels,
+    # Inter Tight for reading. Fraunces and IBM Plex Mono retired.
+    "https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400..600&"
+    "family=Oswald:wght@400..600&display=swap"
 )
 
 # ------------------------------------------------- content security policy
@@ -308,6 +318,12 @@ CSP = "; ".join([
     "form-action 'self'",
 ])
 CSP_META = '<meta http-equiv="Content-Security-Policy" content="%s" />' % CSP
+# The one page that embeds YouTube (Film & TV, 3 Dec 2026) may frame the
+# privacy-enhanced player origin and nothing else. assets/videos.js names the
+# same origin. Every other page keeps frame-src 'none'.
+FRAME_ORIGIN = "https://www.youtube-nocookie.com"
+VIDEO_PAGES = {"film-tv/index.html"}
+CSP_VIDEO_META = CSP_META.replace("frame-src 'none'", "frame-src %s" % FRAME_ORIGIN)
 CSP_META_RE = re.compile(r'<meta http-equiv="Content-Security-Policy" content="[^"]*" />\n?')
 VIEWPORT_META = '<meta name="viewport" content="width=device-width, initial-scale=1.0" />'
 
@@ -320,16 +336,17 @@ SCRIPT_SRC_ALLOW = frozenset({
     "/assets/analytics.js",
     "/assets/experience.js",
     "/assets/bs-guide.js",
+    "/assets/videos.js",
     "/lab/lab.js",
 })
 
 
-def with_csp(src: str) -> str:
+def with_csp(src: str, video: bool = False) -> str:
     """Put CSP_META on its own line straight after the viewport meta."""
     src = CSP_META_RE.sub("", src)
     if VIEWPORT_META not in src:
         return src
-    return src.replace(VIEWPORT_META, VIEWPORT_META + "\n" + CSP_META, 1)
+    return src.replace(VIEWPORT_META, VIEWPORT_META + "\n" + (CSP_VIDEO_META if video else CSP_META), 1)
 
 
 def script_breaches(text: str) -> list[str]:
@@ -463,7 +480,7 @@ def head_block(page) -> str:
     ]
     if page.get("description"):
         lines.append('<meta name="description" content="%s" />' % page["description"])
-    lines.append('<meta name="theme-color" content="#1E223D" />')
+    lines.append('<meta name="theme-color" content="#04123F" />')
     lines.append('<meta name="robots" content="%s" />' % page.get("robots", "index, follow"))
     if page.get("canonical"):
         lines.append('<link rel="canonical" href="%s" />' % page["canonical"])
@@ -524,12 +541,16 @@ def head_block(page) -> str:
 
 
 NAV_ITEMS = [
-    ("About", "{root}#about"),
+    ("About", "/about/"),
+    ("Film &amp; TV", "/film-tv/"),
     ("Blog", "/blog/"),
     ("News", "/news/"),
     ("Answers", "/answers/"),
-    ("Projects", "{root}#projects"),
+    ("Projects", "/#projects"),
 ]
+# 3 Dec 2026: About, Film & TV, Blog, News and Answers are each a page of their
+# own; the homepage holds About and Projects only. The nav link for the page you
+# are on carries aria-current="page" (nav_block).
 # Recipes came out of the nav on 2026-09-23. They are Joseph's own reference
 # shelf: live at their URLs, noindex, and linked from nowhere outside recipes/.
 
@@ -546,13 +567,20 @@ RECIPE_HUBS = (
 )
 
 
+NAV_CURRENT = {"about": "/about/", "film": "/film-tv/", "blog": "/blog/", "news": "/news/",
+               "answers": "/answers/"}
+
+
 def nav_block(location: str, root: str = "/") -> str:
+    current = NAV_CURRENT.get(location)
     items = "".join(
-        '<a href="%s">%s</a>' % (href.format(root=root), label) for label, href in NAV_ITEMS
+        '<a href="%s"%s>%s</a>' % (
+            href, ' aria-current="page"' if href == current else "", label)
+        for label, href in NAV_ITEMS
     )
     return (
         '<nav class="nav" aria-label="Primary">\n'
-        '  <a class="brand" href="/"><span class="mk">&#9670;</span> JOSEPH&nbsp;BANKOLE</a>\n'
+        '  <a class="brand" href="/"><img class="brand-mark" src="/assets/brand/jb-slate.svg" alt="" width="40" height="33" /> JOSEPH&nbsp;BANKOLE</a>\n'
         '  <div class="nav-links">\n'
         "    %s\n"
         '    <a class="btn" data-location="%s-nav" href="%s" target="_blank" rel="noopener">'
@@ -567,13 +595,16 @@ def footer_block(location: str) -> str:
         "<footer>\n"
         '  <div class="foot">\n'
         '    <div class="fcol">\n'
-        '      <span class="footmark"><span class="mk">&#9670;</span> JOSEPH BANKOLE</span>\n'
-        '      <span class="copy">AI platform engineer &middot; Montreal</span>\n'
+        '      <span class="footmark"><img class="brand-mark" src="/assets/brand/jb-slate.svg" alt="" width="40" height="33" /> JOSEPH BANKOLE</span>\n'
+        '      <span class="copy">AI engineer &middot; film and TV &middot; Montreal</span>\n'
         "    </div>\n"
         '    <div class="fcol fcol-end">\n'
+        '      <a href="/about/">About</a>\n'
+        '      <a href="/film-tv/">Film &amp; TV</a>\n'
         '      <a href="/news/">News desk</a>\n'
         '      <a href="/blog/">Field notes</a>\n'
         '      <a href="/answers/">Answers</a>\n'
+        '      <a href="%s" target="_blank" rel="noopener">YouTube</a>\n'
         '      <a data-location="%s-footer" href="%s" target="_blank" rel="noopener">Threads</a>\n'
         '      <a href="%s" target="_blank" rel="noopener">LinkedIn</a>\n'
         '      <a href="/privacy.html">Privacy</a>\n'
@@ -581,7 +612,7 @@ def footer_block(location: str) -> str:
         "    </div>\n"
         "  </div>\n"
         '  <div class="foot foot-legal"><span class="copy">&copy; 2026 Joseph Bankole. All rights reserved.</span></div>\n'
-        "</footer>" % (location, THREADS, LINKEDIN, ENQUIRY)
+        "</footer>" % (JOBANKOLE_YT, location, THREADS, LINKEDIN, ENQUIRY)
     )
 
 
@@ -593,11 +624,13 @@ HUBLINKS = (
     '<span class="hl-d">What breaks when payment systems and AI agents run in production.</span></a>\n'
     '  <a href="/answers/"><span class="hl-t">Answers</span>'
     '<span class="hl-d">Short definitions of the terms that keep coming up.</span></a>\n'
+    '  <a href="/film-tv/"><span class="hl-t">Film &amp; TV</span>'
+    '<span class="hl-d">Videos from the @jobankole channel and writing on what is out now.</span></a>\n'
     "</nav>"
 )
 
 
-def subscribe_block(medium: str, location: str) -> str:
+def subscribe_block(medium: str, location: str, kind: str = "") -> str:
     """The one ask at the foot of an article or hub: follow @thearchv.ai on Threads.
 
     It replaced the ARCHV AI Substack band on 2026-10-06 (D-2026-10-06a). Any
@@ -609,7 +642,9 @@ def subscribe_block(medium: str, location: str) -> str:
         "  <p>%s</p>\n"
         '  <a class="btn" data-location="%s" href="%s" target="_blank" rel="noopener">%s</a>\n'
         "</section>"
-        % (SUBSCRIBE_HEADING, SUBSCRIBE_COPY, location, THREADS, SUBSCRIBE_BUTTON)
+        % ((FILM_SUBSCRIBE_HEADING, FILM_SUBSCRIBE_COPY, location, JOBANKOLE_YT, FILM_SUBSCRIBE_BUTTON)
+           if kind == "film" else
+           (SUBSCRIBE_HEADING, SUBSCRIBE_COPY, location, THREADS, SUBSCRIBE_BUTTON))
     )
 
 
@@ -784,7 +819,7 @@ def check_lengths(page: dict, kind: str, day: dt.date | None, today: dt.date) ->
     if not problems:
         return
     line = "%s: %s" % (name, "; ".join(problems))
-    if kind in ("blog", "answers", "home") or (kind == "news" and day is not None and day >= today):
+    if kind in ("blog", "answers", "home", "film") or (kind == "news" and day is not None and day >= today):
         GATE_FAILURES.append(line)
     else:
         warn("%s pages over the title or description cap" % kind, line)
@@ -1127,7 +1162,7 @@ def render_article(path: pathlib.Path, kind: str, ctx: dict) -> str:
     if moment_modified and moment_published and moment_modified < moment_published:
         line = "%s: dateModified %s is before datePublished %s" % (
             rel_name(path), modified, published_iso)
-        if kind in ("blog", "answers"):
+        if kind in ("blog", "answers", "film"):
             GATE_FAILURES.append(line)
         else:
             warn("%s pages modified before they were published" % kind, line)
@@ -1150,7 +1185,7 @@ def render_article(path: pathlib.Path, kind: str, ctx: dict) -> str:
         # the noindex is never read.
         page["robots"] = ROBOTS_NOINDEX
 
-    if kind in ("news", "blog", "answers"):
+    if kind in ("news", "blog", "answers", "film"):
         # Not recipes/: that lane is frozen, words and metadata, and noindex.
         # News is included because the fit only ever removes branding, never
         # a word the news desk wrote, and without it a news title whose words
@@ -1302,7 +1337,7 @@ def render_article(path: pathlib.Path, kind: str, ctx: dict) -> str:
         # action and no links out to the rest of the site.
         parts.append(indent(recipe_links(ctx.get("recipe_hubs", []), ctx.get("recipe_total", 0)), 2))
     else:
-        parts.append(indent(subscribe_block("article", "%s-article" % kind), 2))
+        parts.append(indent(subscribe_block("article", "%s-article" % kind, kind), 2))
         parts.append(indent(HUBLINKS, 2))
     parts.append("</div>")
     parts.append("</main>")
@@ -1389,7 +1424,7 @@ def normalise_jsonld(raw: str, kind: str, page: dict, head: dict,
                 "@type": "BreadcrumbList",
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "Home", "item": "%s/" % SITE},
-                    {"@type": "ListItem", "position": 2, "name": crumb_label, "item": SITE + crumb_href},
+                    {"@type": "ListItem", "position": 2, "name": html.unescape(crumb_label), "item": SITE + crumb_href},
                     {"@type": "ListItem", "position": 3, "name": name, "item": page["canonical"]},
                 ],
             }
@@ -1470,7 +1505,9 @@ def article_jsonld(kind, page, head, published, modified, words, crumb_label, cr
         article["datePublished"] = published
     article["dateModified"] = modified
     article["articleSection"] = (
-        "Agentic commerce" if kind == "news" else "Payments and applied AI"
+        "Agentic commerce" if kind == "news"
+        else "Film and TV" if kind == "film"
+        else "Payments and applied AI"
     )
     crumbs = {
         "@type": "BreadcrumbList",
@@ -1479,7 +1516,7 @@ def article_jsonld(kind, page, head, published, modified, words, crumb_label, cr
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": crumb_label,
+                "name": html.unescape(crumb_label),
                 "item": SITE + crumb_href,
             },
             {
@@ -1927,6 +1964,9 @@ def shell_pass(path: pathlib.Path, location: str, nav_root: str = "/",
     if path.name == "index.html" and path.parent == REPO:
         src = cap_teaser(src)
         src = home_answers(src, answer_index or {})
+    rel = path.relative_to(REPO).as_posix()
+    if rel in VIDEO_PAGES:
+        src = fill_videos(src)
 
     found = find_block(src, "nav", "nav")
     if found:
@@ -1941,7 +1981,7 @@ def shell_pass(path: pathlib.Path, location: str, nav_root: str = "/",
 
     src = re.sub(
         r'<meta name="theme-color" content="[^"]*" />',
-        '<meta name="theme-color" content="#1E223D" />',
+        '<meta name="theme-color" content="#04123F" />',
         src,
     )
     if 'className+=" js"' not in src:
@@ -1951,20 +1991,105 @@ def shell_pass(path: pathlib.Path, location: str, nav_root: str = "/",
             '<script>document.documentElement.className+=" js";</script>',
             1,
         )
-    return with_csp(src)
+    return with_csp(src, video=rel in VIDEO_PAGES)
+
+
+# ------------------------------------------------------------ Film & TV videos
+#
+# The @jobankole channel on the Film & TV page (founder, 3 Dec 2026: "videos
+# linking to his @jobankole YouTube channel, the same way thearchv.ca links to its
+# YouTube"). tools/fetch-videos.py is the only step that touches the network; it
+# writes tools/data/videos.json and mirrors thumbnails to assets/videos/. This
+# renders that snapshot between the two markers below. A snapshot older than
+# VIDEO_MAX_AGE_DAYS renders nothing (YouTube asks for stored data to be
+# refreshed within 30 days), and no view count is ever shown.
+
+VIDEO_SNAPSHOT = REPO / "tools" / "data" / "videos.json"
+VIDEO_START = "<!--jb:videos-->"
+VIDEO_END = "<!--/jb:videos-->"
+VIDEO_SHOW = {"long": 6, "shorts": 8}
+VIDEO_MAX_AGE_DAYS = 30
+
+
+def video_card(v: dict, kind: str) -> str:
+    try:
+        day = dt.date.fromisoformat(v["published"][:10])
+        date = '<time class="video-card__date" datetime="%s">%s</time>' % (day.isoformat(), short_date(day))
+    except (KeyError, ValueError):
+        date = ""
+    title = html.escape(v["title"], quote=False)
+    return (
+        '<article class="video-card video-card--%s" data-video-id="%s">\n'
+        '  <a class="video-card__link" data-video-play href="%s" target="_blank" rel="noopener">\n'
+        '    <span class="video-card__media"><img src="%s" alt="" width="%d" height="%d" loading="lazy" decoding="async" />'
+        '<span class="video-card__play" aria-hidden="true"></span></span>\n'
+        '    <span class="video-card__body"><span class="video-card__title">%s</span>%s</span>\n'
+        "  </a>\n"
+        "</article>"
+        % (kind, esc_attr(v["id"]), esc_attr(v["url"]), esc_attr(v["thumb"]),
+           v.get("thumbWidth", 800), v.get("thumbHeight", 450), title, date)
+    )
+
+
+def render_videos() -> str:
+    if not VIDEO_SNAPSHOT.exists():
+        warn("video snapshot", "tools/data/videos.json is missing; run tools/fetch-videos.py")
+        return ""
+    data = json.loads(VIDEO_SNAPSHOT.read_text(encoding="utf-8"))
+    try:
+        fetched = dt.datetime.fromisoformat(data["fetchedAt"].replace("Z", "+00:00"))
+    except (KeyError, ValueError):
+        return ""
+    if (dt.datetime.now(dt.timezone.utc) - fetched).days > VIDEO_MAX_AGE_DAYS:
+        warn("video snapshot", "tools/data/videos.json is older than %d days; the block is left out"
+             % VIDEO_MAX_AGE_DAYS)
+        return ""
+    groups = []
+    for kind, label in (("long", "Episodes"), ("shorts", "Shorts")):
+        items = [v for v in data.get(kind, []) if (REPO / v["thumb"].lstrip("/")).exists()][:VIDEO_SHOW[kind]]
+        if not items:
+            continue
+        cards = "\n".join(indent(video_card(v, kind), 6) for v in items)
+        groups.append(
+            '<div class="videos__group">\n'
+            '    <h3 class="videos__label">%s</h3>\n'
+            '    <div class="videos__list videos__list--%s">\n%s\n    </div>\n'
+            "  </div>" % (label, kind, cards)
+        )
+    if not groups:
+        return ""
+    return (
+        '<section class="videos" id="videos" aria-labelledby="videos-title" data-embed-origin="%s">\n'
+        '  <div class="videos__head">\n'
+        '    <h2 id="videos-title">Latest from the channel</h2>\n'
+        '    <a class="videos__more" href="%s" target="_blank" rel="noopener">More on YouTube &rarr;</a>\n'
+        "  </div>\n"
+        "  %s\n"
+        "</section>" % (FRAME_ORIGIN, JOBANKOLE_YT, "\n  ".join(groups))
+    )
+
+
+def fill_videos(src: str) -> str:
+    start, end = src.find(VIDEO_START), src.find(VIDEO_END)
+    if start == -1 or end == -1 or end < start:
+        GATE_FAILURES.append("film-tv/index.html: the %s ... %s markers are missing" % (VIDEO_START, VIDEO_END))
+        return src
+    block = render_videos()
+    inner = "\n" + indent(block, 4) + "\n    " if block else "\n    "
+    return src[: start + len(VIDEO_START)] + inner + src[end:]
 
 
 # ---------------------------------------------------------------------- main
 
-def blog_posts() -> list[dict]:
-    """Every blog post with its publication date, oldest first."""
+def blog_posts(folder: str = "blog") -> list[dict]:
+    """Every post in a folder (blog/, film-tv/) with its publication date, oldest first."""
     posts = []
-    for path in sorted((REPO / "blog").glob("*.html")):
+    for path in sorted((REPO / folder).glob("*.html")):
         if path.name == "index.html":
             continue
         raw = existing_published(path.read_text(encoding="utf-8")) or ""
         day = dt.date.fromisoformat(raw[:10]) if re.match(r"^\d{4}-\d{2}-\d{2}", raw) else None
-        posts.append({"path": path, "date": day, "href": "/blog/%s" % path.name})
+        posts.append({"path": path, "date": day, "href": "/%s/%s" % (folder, path.name)})
     posts.sort(key=lambda p: (p["date"] or dt.date.min, p["path"].name))
     return posts
 
@@ -2074,11 +2199,12 @@ def gate_site(outputs: dict[str, str]) -> None:
             continue
         head_end = text.find("</head>")
         head = text[:head_end] if head_end != -1 else text
-        if CSP_META not in head:
+        want = CSP_VIDEO_META if rel in VIDEO_PAGES else CSP_META
+        if want not in head:
             GATE_FAILURES.append("%s: missing or stale Content-Security-Policy meta" % rel)
         else:
             first = re.search(r"<script\b|<link\b[^>]*rel=\"stylesheet\"|<style\b", head)
-            if first and first.start() < head.find(CSP_META):
+            if first and first.start() < head.find(want):
                 GATE_FAILURES.append("%s: CSP meta comes after a script or stylesheet" % rel)
         for breach in script_breaches(text):
             GATE_FAILURES.append("%s: %s" % (rel, breach))
@@ -2337,6 +2463,57 @@ def build(check: bool, today: dt.date) -> int:
             ),
         )
 
+    # ---- film and TV articles (3 Dec 2026): the blog's tail, under /film-tv/,
+    # ending on the @jobankole channel. The hub's rows are hand-kept like the
+    # blog index; pager and "Latest" rows read them.
+    if (REPO / "film-tv" / "index.html").exists():
+        film_index_rows = read_index_rows(REPO / "film-tv" / "index.html")
+        films = blog_posts("film-tv")
+
+        def film_row(post, full_date=False):
+            row = dict(film_index_rows.get(post["href"]) or {})
+            if not row:
+                src = post["path"].read_text(encoding="utf-8")
+                row = {
+                    "href": post["href"],
+                    "date": "%s %d" % (SHORT_MONTHS[post["date"].month - 1], post["date"].year)
+                    if post["date"] else "",
+                    "title": title_body(tag_text(src, "title") or ""),
+                    "dek": meta_content(src, "name", "description") or "",
+                }
+            if full_date and post["date"]:
+                row["date"] = short_date(post["date"])
+            return row
+
+        newest_films = list(reversed(films))
+        for position, post in enumerate(films):
+            prev_p = films[position - 1] if position > 0 else None
+            next_p = films[position + 1] if position + 1 < len(films) else None
+            skip = {post["href"]} | {f["href"] for f in (prev_p, next_p) if f}
+            picks = [f for f in newest_films if f["href"] not in skip][:3]
+            fallback = block_text(
+                "".join(post_row(film_row(f), f["date"].isoformat() if f["date"] else None) for f in picks)
+            )
+            emit(
+                post["path"],
+                render_article(
+                    post["path"],
+                    "film",
+                    {
+                        "crumb": ("Film &amp; TV", "/film-tv/"),
+                        "pager": {
+                            "prev": film_row(prev_p, True) if prev_p else None,
+                            "next": film_row(next_p, True) if next_p else None,
+                        },
+                        "related_rows": None,
+                        "related_heading": "Related",
+                        "fallback_rows": fallback,
+                        "fallback_heading": "More on film and TV",
+                        "today": today,
+                    },
+                ),
+            )
+
     # ---- answers
     for path in sorted((REPO / "answers").glob("*/index.html")):
         emit(
@@ -2394,6 +2571,9 @@ def build(check: bool, today: dt.date) -> int:
 
     # ---- prose page and bespoke pages
     emit(REPO / "privacy.html", render_doc(REPO / "privacy.html", "privacy"))
+    for rel, location in (("about/index.html", "about"), ("film-tv/index.html", "film")):
+        if (REPO / rel).exists():
+            emit(REPO / rel, shell_pass(REPO / rel, location))
     home = shell_pass(REPO / "index.html", "home", "", answer_index)
     # The homepage title and description are held to the same caps as blog and
     # answers pages (audit jb-site-9, 2026-11-15: the title ran to 61 while the

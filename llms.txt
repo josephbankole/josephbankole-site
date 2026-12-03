@@ -5,6 +5,8 @@
 ## Key pages
 
 - [Home](https://josephbankole.ca/): who he is and what he builds.
+- [About](https://josephbankole.ca/about/): his background, from HSBC and Société Générale to AI platform engineering.
+- [Film & TV](https://josephbankole.ca/film-tv/): episodes and Shorts from his @jobankole YouTube channel, and his writing on film and TV.
 - [Field notes](https://josephbankole.ca/blog/): essays on building with AI agents in production.
 - [The BS Guide](https://josephbankole.ca/blog/the-bs-guide.html): a five-step guide to setting Claude up to handle the boring parts of a day job, with a copy-paste handover template.
 - [AI news desk](https://josephbankole.ca/news/): a sourced brief on agentic commerce and payments.
@@ -26,7 +28,9 @@
 
 ## Projects
 
-- [The ARCHV](https://thearchv.ca): an illustrated sports-history publication covering football, NFL, F1, tennis, golf and basketball, with an [iOS app on the App Store](https://apps.apple.com/ca/app/the-archv/id6786508653).
+- [The ARCHV](https://thearchv.ca): an illustrated sports-history publication covering football, NFL, F1, tennis, golf and basketball, with an [iOS app on the App Store](https://apps.apple.com/ca/app/the-archv/id6786508653) and a [YouTube channel](https://www.youtube.com/@thearchvca).
+- [Salon](https://josephbankole.ca/salon/): an iPhone app that hangs one public-domain painting at a time, [on the App Store](https://apps.apple.com/app/id6828187012).
+- [@jobankole on YouTube](https://www.youtube.com/@jobankole): his film and TV channel, one film or series per long-form episode.
 
 ## Citation
 

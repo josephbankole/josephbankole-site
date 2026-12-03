@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tHd4qJ0R/vQfI0CbRTiL3XGSi+Tun7VhOcDbx08aLKA=' https://*.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.posthog.com; worker-src 'self' blob: data:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" />
 <title>Joseph Bankole · AI Platform Engineer, fintech and payments</title>
 <meta name="description" content="Joseph Bankole is an AI platform engineer in Montreal. Ten years keeping bank systems running, the last five in payments. Now he builds production AI." />
-<meta name="theme-color" content="#1E223D" />
+<meta name="theme-color" content="#04123F" />
 <link rel="canonical" href="https://josephbankole.ca/" />
 <meta name="robots" content="index, follow" />
 
@@ -29,7 +29,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Inter+Tight:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400..600&family=Oswald:wght@400..600&display=swap" rel="stylesheet" />
 <link rel="alternate" type="application/rss+xml" title="Joseph Bankole" href="/feed.xml" />
 <link rel="stylesheet" href="/assets/style.css" />
 <script>document.documentElement.className+=" js";</script>
@@ -58,7 +58,9 @@
         "https://www.threads.com/@thearchv.ai",
         "https://instagram.com/thearchv.ai",
         "https://instagram.com/thearchvfc",
-        "https://thearchv.ca"
+        "https://thearchv.ca",
+        "https://www.youtube.com/@jobankole",
+        "https://www.youtube.com/@thearchvca"
       ],
       "knowsAbout": ["Payment operations", "ISO 20022", "SWIFT", "ACH", "Agentic commerce", "AI agents", "LLMOps", "Forward-deployed engineering"]
     },
@@ -74,6 +76,18 @@
       "@id": "https://josephbankole.ca/#profilepage",
       "url": "https://josephbankole.ca/",
       "mainEntity": { "@id": "https://josephbankole.ca/#person" },
+      "isPartOf": { "@id": "https://josephbankole.ca/#website" }
+    },
+    {
+      "@type": "SiteNavigationElement",
+      "name": "About",
+      "url": "https://josephbankole.ca/about/",
+      "isPartOf": { "@id": "https://josephbankole.ca/#website" }
+    },
+    {
+      "@type": "SiteNavigationElement",
+      "name": "Film & TV",
+      "url": "https://josephbankole.ca/film-tv/",
       "isPartOf": { "@id": "https://josephbankole.ca/#website" }
     },
     {
@@ -102,9 +116,9 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <nav class="nav" aria-label="Primary">
-  <a class="brand" href="/"><span class="mk">&#9670;</span> JOSEPH&nbsp;BANKOLE</a>
+  <a class="brand" href="/"><img class="brand-mark" src="/assets/brand/jb-slate.svg" alt="" width="40" height="33" /> JOSEPH&nbsp;BANKOLE</a>
   <div class="nav-links">
-    <a href="#about">About</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/answers/">Answers</a><a href="#projects">Projects</a>
+    <a href="/about/">About</a><a href="/film-tv/">Film &amp; TV</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/answers/">Answers</a><a href="/#projects">Projects</a>
     <a class="btn" data-location="home-nav" href="https://www.threads.com/@thearchv.ai" target="_blank" rel="noopener">Threads</a>
   </div>
 </nav>
@@ -124,13 +138,13 @@
     <p class="sr-only">At 2am a SWIFT MT103 batch failed with 4,112 records held. For years a human paged on-call, found the poison record, resubmitted the batch, and released settlement by morning with no loss and no sleep. The same job now runs as agents that isolate the record, resubmit, and settle while the human stays asleep.</p>
     <div class="hero-cta">
       <a class="btn" data-location="hero" href="https://www.threads.com/@thearchv.ai" target="_blank" rel="noopener">Follow @thearchv.ai on Threads</a>
-      <a class="btn btn--ghost" href="/blog/">Read the blog</a>
+      <a class="btn btn--ghost" href="/film-tv/">Film &amp; TV</a>
       <a class="btn btn--ghost" href="https://www.linkedin.com/in/joseph-bankole/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
     <div class="credrow">
       <span>ex-HSBC</span><span>ex-Société Générale</span><span>McGill</span><span>Montreal</span>
     </div>
-    <a class="scrollcue" href="#engagement"><i></i> Watch a build run</a>
+    <a class="scrollcue" href="#about"><i></i> About me</a>
   </div>
 </header>
 
@@ -145,95 +159,7 @@
     <div class="prose reveal">
       <p>I am an AI platform engineer at a global bank in Montreal, supporting enterprise deployments of Claude, ChatGPT, Grok and Copilot. I came to it after ten years keeping bank systems running, the last five in payments.</p>
       <p>I studied electrical engineering at McGill and planned on control systems, but found myself at HSBC on market risk systems instead. I spent nearly five years in Toronto supporting the platforms that run value-at-risk and Monte Carlo simulations, in a follow-the-sun team across four countries. At Soci&eacute;t&eacute; G&eacute;n&eacute;rale in Montreal I moved to payments. I supported the SWIFT, Montran, ACH and Flexcube applications, which handle thousands of transactions a day worth millions of dollars, in a regulated correspondent bank. I led testing and deployment of the ISO 20022 MX migration across more than five business units, and it went live with zero rollbacks.</p>
-      <p>Across the two banks I shipped 73 permanent root-cause fixes and mentored five analysts. Outside the bank I run <a class="inline-link" href="https://thearchv.ca" target="_blank" rel="noopener">The ARCHV</a>, a football history brand built on a production system I designed myself: over 120 Claude skills, scheduled agents for research and editing, and a native iOS app. Same discipline, different system.</p>
-      <p>I grew up in Lagos, moved to New Hampshire at nine, and came to Canada for McGill. My partner and I run our household on an app I wrote for us, and outside work I make music in Ableton Live and engineer the audio for a friend's podcast, <a class="inline-link" href="https://www.instagram.com/prosinthearena/" rel="noopener">Pros in the Arena</a>.</p>
-      <p class="dim">I write down what I learn in the <a class="inline-link" href="/blog/">field notes</a>, for anyone moving into this work and for anyone who wants to be happier in the job they already have. For one sourced AI story most days, <a class="inline-link" data-location="home-about" href="https://www.threads.com/@thearchv.ai" target="_blank" rel="noopener">follow along on Threads</a>.</p>
-    </div>
-  </div>
-</section>
-
-<!-- BUILD RUN (scroll-driven diorama) -->
-<section class="act2" id="engagement" aria-label="Watch a build run">
-  <div class="act2-scroll" id="act2Scroll">
-    <div class="act2-pin">
-      <div class="wrap act2-head">
-        <p class="index">02 / The delivery</p>
-        <h2>Watch a build run.</h2>
-        <p class="act2-sub">Scope to Run, the way I actually ship. Scroll through it, or drag the timeline.</p>
-      </div>
-
-      <div class="diorama" id="diorama" style="--p:0">
-        <div class="rail" id="rail" aria-hidden="true">
-          <div class="rail-line"></div>
-          <div class="rail-fill"></div>
-          <div class="rail-pulse" id="railPulse"></div>
-        </div>
-
-        <div class="stations" id="stations">
-          <article class="station" data-i="0">
-            <div class="st-node"><span>01</span></div>
-            <h3 class="st-name">Scope</h3>
-            <div class="st-card">
-              <p>one problem, named</p>
-              <p class="st-dim">founder decides, agents build</p>
-            </div>
-          </article>
-
-          <article class="station" data-i="1">
-            <div class="st-node"><span>02</span></div>
-            <h3 class="st-name">Build</h3>
-            <div class="st-card">
-              <p>The ARCHV iOS app</p>
-              <p class="st-dim">agent fleets, every diff reviewed</p>
-            </div>
-          </article>
-
-          <article class="station" data-i="2">
-            <div class="st-node"><span>03</span></div>
-            <h3 class="st-name">Verify</h3>
-            <div class="st-card">
-              <p>the full test suite on every build</p>
-              <p class="st-dim">fresh-install UI gates</p>
-              <p class="st-dim">review caught shipping bugs in 4 of 6 builds</p>
-            </div>
-          </article>
-
-          <article class="station" data-i="3">
-            <div class="st-node"><span>04</span></div>
-            <h3 class="st-name">Ship</h3>
-            <div class="st-card">
-              <p><a class="inline-link" href="https://apps.apple.com/ca/app/the-archv/id6786508653" target="_blank" rel="noopener">Live on the App Store</a></p>
-              <p class="st-dim">deploys verify themselves before going green</p>
-            </div>
-          </article>
-
-          <article class="station" data-i="4">
-            <div class="st-node"><span>05</span></div>
-            <h3 class="st-name">Run</h3>
-            <div class="st-card">
-              <p>a desk that publishes every morning</p>
-              <p class="st-dim">health probes that email before users notice</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="scrub" id="scrub">
-          <div class="scrub-track" id="scrubTrack">
-            <div class="scrub-ticks" aria-hidden="true">
-              <i></i><i></i><i></i><i></i><i></i>
-            </div>
-            <div class="scrub-fill"></div>
-            <div class="scrub-handle" id="scrubHandle" role="slider"
-                 tabindex="0" aria-label="Engagement timeline"
-                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
-                 aria-valuetext="Scope"></div>
-          </div>
-          <div class="scrub-foot">
-            <span class="scrub-hint">Drag, or use arrow keys</span>
-            <button class="replay" id="act2Replay" type="button">Replay <span aria-hidden="true">&#8635;</span></button>
-          </div>
-        </div>
-      </div>
+      <p class="dim"><a class="inline-link" href="/about/">More about me &rarr;</a></p>
     </div>
   </div>
 </section>
@@ -242,21 +168,22 @@
 <section id="projects">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="index">03 / Projects</span>
+      <span class="index">02 / Projects</span>
       <h2>Things I have <em>shipped</em>.</h2>
-      <p>Three live products, all built and run end to end. One tells football's story with an iOS app live on the App Store, one explains AI news in plain English, and one hangs public-domain art on your iPhone.</p>
+      <p>Four live projects, all built and run by me: a football history brand with its own iOS app, a plain-English AI news account, an iPhone art app, and a film and TV channel on YouTube.</p>
     </div>
 
     <div class="reveal stagger">
       <div class="project">
-        <div class="logo-circle"><img src="/assets/thearchv-logo.png" alt="The ARCHV crest logo" loading="lazy" width="96" height="96" /></div>
+        <div class="logo-tile"><img src="/assets/archv-icon.png" alt="The ARCHV app icon" loading="lazy" width="96" height="96" /></div>
         <div>
           <h3>The ARCHV</h3>
           <span class="role">Football history, illustrated &middot; <a href="https://instagram.com/thearchvfc" target="_blank" rel="noopener" class="role-link">@thearchvfc</a></span>
-          <p>An immersive archive of football's greatest moments, retold across social and in an iOS app that is live on the App Store. The owned site, thearchv.ca, covers football, NFL, F1, tennis, golf and basketball in illustrated form, with long reads on the systems that run the game. The whole content operation behind it runs as a fleet of scheduled AI agents: generation, scheduling, analytics, and a performance log that breeds towards what works.</p>
+          <p>An immersive archive of football's greatest moments, retold across social, on YouTube and in an iOS app that is live on the App Store. The owned site, thearchv.ca, covers football, NFL, F1, tennis, golf and basketball in illustrated form, with long reads on the systems that run the game. The whole content operation behind it runs as a fleet of scheduled AI agents: generation, scheduling, analytics, and a performance log that breeds towards what works.</p>
           <div class="links">
             <a href="https://thearchv.ca" target="_blank" rel="noopener">thearchv.ca &rarr;</a>
             <a href="https://apps.apple.com/ca/app/the-archv/id6786508653" target="_blank" rel="noopener">App Store &rarr;</a>
+            <a href="https://www.youtube.com/@thearchvca" target="_blank" rel="noopener">YouTube &rarr;</a>
           </div>
         </div>
       </div>
@@ -275,7 +202,7 @@
       </div>
 
       <div class="project">
-        <div class="logo-circle"><span class="mark" aria-hidden="true">&#9670;</span></div>
+        <div class="logo-tile"><img src="/assets/salon-icon.png" alt="Salon: Art Gallery app icon" loading="lazy" width="96" height="96" /></div>
         <div>
           <h3>Salon</h3>
           <span class="role">Public-domain art on iPhone &middot; <a href="/salon/" class="role-link">josephbankole.ca/salon</a></span>
@@ -286,125 +213,19 @@
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
 
-<!-- BLOG TEASER -->
-<section id="blog">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="index">04 / Blog</span>
-      <h2>Field notes from <em>building in production</em>.</h2>
-      <p>Lived-experience write-ups on payment infrastructure and running AI agents against real work. Expanded from what I post each week.</p>
-    </div>
-    <div class="postlist reveal stagger">
-      <a class="post-row" href="/blog/canary-test-your-lint-rules.html">
-        <span class="date">Nov 2026</span>
-        <span class="ttl">Canary-test your lint rules: exit 0 missed a banned phrase<span>A content lint exited 0 on a sentence it bans. How to canary-test each lint rule with a positive case, near misses and a clean control before you trust it.</span></span>
-        <span class="arrow">&rarr;</span>
-      </a>
-      <a class="post-row" href="/blog/mktemp-ignores-tmpdir-on-macos.html">
-        <span class="date">Nov 2026</span>
-        <span class="ttl">macOS mktemp ignored TMPDIR and a sandboxed build failed<span>On macOS a bare mktemp -d ignores TMPDIR and writes to /var/folders. How that broke a sandboxed build, what the man page says, and the one-line fix.</span></span>
-        <span class="arrow">&rarr;</span>
-      </a>
-      <a class="post-row" href="/blog/check-the-budget-before-the-job.html">
-        <span class="date">Nov 2026</span>
-        <span class="ttl">Check the usage budget before a scheduled AI job starts<span>A scheduled AI job should read its plan usage before the heavy work and hold cleanly. Where the check goes, what threshold, and what a hold must leave.</span></span>
-        <span class="arrow">&rarr;</span>
-      </a>
-    </div>
-    <p style="margin-top:28px"><a class="inline-link" href="/blog/">Read all posts &rarr;</a></p>
-  </div>
-</section>
-
-<!-- NEWS TEASER -->
-<section id="news">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="index">05 / News</span>
-      <h2>The brief on <em>agentic commerce</em>.</h2>
-      <p>A running digest of payments, agentic commerce, and the AI stories that touch how money will move. Sourced, edited, and written plainly.</p>
-    </div>
-    <div class="postlist reveal stagger">
-      <a class="post-row" href="/news/2026-11-27-agentic-commerce.html">
-        <time class="date" datetime="2026-11-27">27 Nov 2026</time>
-        <span class="ttl">Wells Fargo makes customers answer for their AI agents<span>Wells Fargo made customers responsible for their AI agents on 24 November 2026. Klarna joined Adyen Agentic and Korea drafted won stablecoin rules.</span></span>
-        <span class="arrow">&rarr;</span>
-      </a>
-      <a class="post-row" href="/news/2026-11-20-agentic-commerce.html">
-        <time class="date" datetime="2026-11-20">20 Nov 2026</time>
-        <span class="ttl">Visa opens Agentic Ready to Stripe, PayPal and Adyen<span>Agentic commerce brief: Visa opened Agentic Ready to 140+ acceptance partners on 17 November 2026. Mastercard and Antom ran a live agent purchase.</span></span>
-        <span class="arrow">&rarr;</span>
-      </a>
-      <a class="post-row" href="/news/2026-11-17-agentic-commerce.html">
-        <time class="date" datetime="2026-11-17">17 Nov 2026</time>
-        <span class="ttl">OpenAI&#39;s ChatGPT Wallet lets AI agents pay at checkout<span>Agentic commerce brief: OpenAI launched ChatGPT Wallet on 13 November 2026. UQPAY put Visa Payment Passkey live; Commerce added a shopping agent.</span></span>
-        <span class="arrow">&rarr;</span>
-      </a>
-      <a class="post-row" href="/news/2026-11-13-agentic-commerce.html">
-        <time class="date" datetime="2026-11-13">13 Nov 2026</time>
-        <span class="ttl">Travelport and Mastercard let an AI agent buy a live flight<span>Agentic commerce brief: on 12 November 2026 an AI agent bought a live flight via Travelport and Mastercard Agent Pay. Coinbase capped agent trading.</span></span>
-        <span class="arrow">&rarr;</span>
-      </a>
-      <a class="post-row" href="/news/2026-11-06-agentic-commerce.html">
-        <time class="date" datetime="2026-11-06">6 Nov 2026</time>
-        <span class="ttl">Affirm expects AI agents to choose interest-free loans<span>On 5 November 2026 Affirm&#39;s Max Levchin said he expects AI shopping agents to lift 0% loan volume. firmly raised $15m and Pliant $80m for agentic commerce.</span></span>
-        <span class="arrow">&rarr;</span>
-      </a>
-      <a class="post-row" href="/news/2026-11-03-agentic-commerce.html">
-        <time class="date" datetime="2026-11-03">3 Nov 2026</time>
-        <span class="ttl">Zalando's AI shopping agent will buy at other shops in 2027<span>Zalando unveiled an AI shopping agent on 3 November 2026, with checkout at other retailers due in 2027. Sunrate and Aion put limits on agent payments.</span></span>
-        <span class="arrow">&rarr;</span>
-      </a>
-    </div>
-    <p style="margin-top:28px"><a class="inline-link" href="/news/">See the full digest &rarr;</a></p>
-  </div>
-</section>
-
-<!-- ANSWERS TEASER: heading hand-written, rows rebuilt from answers/index.html by tools/build-pages.py -->
-<section id="answers">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="index">06 / Answers</span>
-      <h2>Plain answers on <em>agentic commerce</em>.</h2>
-      <p>Definitions and explainers for the terms the brief keeps using, each with its sources.</p>
-    </div>
-    <div class="postlist reveal stagger">
-      <a class="post-row" href="/answers/what-is-agentic-commerce/">
-        <span class="date">Definition</span>
-        <span class="ttl">What is agentic commerce?<span>AI agents that find the item, agree the price, and settle the payment, inside limits a person set in advance.</span></span>
-        <span class="arrow">&rarr;</span>
-      </a>
-      <a class="post-row" href="/answers/ai-agent-purchase-liability/">
-        <span class="date">Explainer</span>
-        <span class="ttl">Who is liable when an AI agent buys the wrong thing?<span>Nobody has assigned it yet. The agent protocols produce evidence; the rules that allocate loss were written about strangers.</span></span>
-        <span class="arrow">&rarr;</span>
-      </a>
-      <a class="post-row" href="/answers/what-is-x402/">
-        <span class="date">Definition</span>
-        <span class="ttl">What is x402?<span>An open protocol that puts a payment step inside an ordinary HTTP request, so an agent pays for a resource mid-request.</span></span>
-        <span class="arrow">&rarr;</span>
-      </a>
-      <a class="post-row" href="/answers/can-ai-agents-shop-on-amazon/">
-        <span class="date">Definition</span>
-        <span class="ttl">Can AI agents shop on Amazon?<span>Only on Amazon&#x27;s terms. The Conditions of Use carry an Agents section, and robots.txt blocks most rivals by name.</span></span>
-        <span class="arrow">&rarr;</span>
-      </a>
-    </div>
-    <p style="margin-top:28px"><a class="inline-link" href="/answers/">See all answers &rarr;</a></p>
-  </div>
-</section>
-
-<!-- SUBSCRIBE -->
-<section id="subscribe">
-  <div class="wrap">
-    <div class="subscribe reveal">
-      <span class="index">07 / Follow along</span>
-      <h2>One AI story most days, on Threads.</h2>
-      <p class="sub-intro">@thearchv.ai posts one recent AI story most days, in plain English and with its sources named.</p>
-      <div class="hero-cta"><a class="btn" data-location="home-subscribe" href="https://www.threads.com/@thearchv.ai" target="_blank" rel="noopener">Follow @thearchv.ai on Threads</a></div>
+      <div class="project">
+        <div class="logo-tile logo-tile--jb"><img src="/assets/brand/jb-avatar-512.png" alt="Jo Bankole film and TV logo" loading="lazy" width="96" height="96" /></div>
+        <div>
+          <h3>Film &amp; TV vlog</h3>
+          <span class="role">Film and TV on YouTube &middot; <a href="https://www.youtube.com/@jobankole" target="_blank" rel="noopener" class="role-link">@jobankole</a></span>
+          <p>A YouTube channel where each episode takes one film or series and argues it out, sometimes solo and sometimes with a co-host. Recent episodes cover Ryan Coogler's Sinners, VisionQuest and what Avengers: Doomsday could take from Secret Wars. New episodes go up most weeks, and a Short most days.</p>
+          <div class="links">
+            <a href="https://www.youtube.com/@jobankole" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <a href="/film-tv/">Film &amp; TV page &rarr;</a>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -414,13 +235,16 @@
 <footer>
   <div class="foot">
     <div class="fcol">
-      <span class="footmark"><span class="mk">&#9670;</span> JOSEPH BANKOLE</span>
-      <span class="copy">AI platform engineer &middot; Montreal</span>
+      <span class="footmark"><img class="brand-mark" src="/assets/brand/jb-slate.svg" alt="" width="40" height="33" /> JOSEPH BANKOLE</span>
+      <span class="copy">AI engineer &middot; film and TV &middot; Montreal</span>
     </div>
     <div class="fcol fcol-end">
+      <a href="/about/">About</a>
+      <a href="/film-tv/">Film &amp; TV</a>
       <a href="/news/">News desk</a>
       <a href="/blog/">Field notes</a>
       <a href="/answers/">Answers</a>
+      <a href="https://www.youtube.com/@jobankole" target="_blank" rel="noopener">YouTube</a>
       <a data-location="home-footer" href="https://www.threads.com/@thearchv.ai" target="_blank" rel="noopener">Threads</a>
       <a href="https://www.linkedin.com/in/joseph-bankole/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="/privacy.html">Privacy</a>
