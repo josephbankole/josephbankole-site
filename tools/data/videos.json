@@ -1,6 +1,6 @@
 {
   "schema": "jb-videos/1",
-  "fetchedAt": "2026-12-03T17:40:51Z",
+  "fetchedAt": "2026-12-04T14:06:33Z",
   "channel": "https://www.youtube.com/@jobankole",
   "long": [
     {
@@ -178,7 +178,7 @@
     },
     {
       "id": "r2nPWMMU3hI",
-      "title": "Montreal to Banff: From City Life to Wild Beauty | Part 10 |",
+      "title": "Montreal to Banff: From City Life to Wild Beauty | Part 10",
       "published": "2026-06-30T08:40:43+00:00",
       "url": "https://www.youtube.com/shorts/r2nPWMMU3hI",
       "thumb": "/assets/videos/r2nPWMMU3hI.webp",
@@ -187,7 +187,7 @@
     },
     {
       "id": "i41Jq_Xa8_g",
-      "title": "Montreal to Banff: From City Life to Wild Beauty | Part 9 |",
+      "title": "Montreal to Banff: From City Life to Wild Beauty | Part 9",
       "published": "2026-06-30T08:40:31+00:00",
       "url": "https://www.youtube.com/shorts/i41Jq_Xa8_g",
       "thumb": "/assets/videos/i41Jq_Xa8_g.webp",
