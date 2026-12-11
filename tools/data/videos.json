@@ -1,8 +1,17 @@
 {
   "schema": "jb-videos/1",
-  "fetchedAt": "2026-12-04T14:06:33Z",
+  "fetchedAt": "2026-12-11T14:05:20Z",
   "channel": "https://www.youtube.com/@jobankole",
   "long": [
+    {
+      "id": "7b-7SyZzxaA",
+      "title": "3 Things I Love About Dune: Part Two (Stilgar, IMAX and Timothée Chalamet's Speech)",
+      "published": "2026-12-08T17:00:09+00:00",
+      "url": "https://www.youtube.com/watch?v=7b-7SyZzxaA",
+      "thumb": "/assets/videos/7b-7SyZzxaA.webp",
+      "thumbWidth": 800,
+      "thumbHeight": 450
+    },
     {
       "id": "EY353i_Mrbg",
       "title": "Sinners Is My Film of the Decade: Ryan Coogler, Michael B. Jordan and 3 Reasons Why",
@@ -74,18 +83,72 @@
       "thumb": "/assets/videos/O7BMf-zEQNo.webp",
       "thumbWidth": 800,
       "thumbHeight": 450
-    },
-    {
-      "id": "PH75eFwil7k",
-      "title": "You Can See Everything: The $7M Elizabeth Holmes Film That Outgrossed Tom Cruise's Digger",
-      "published": "2026-11-03T17:00:00+00:00",
-      "url": "https://www.youtube.com/watch?v=PH75eFwil7k",
-      "thumb": "/assets/videos/PH75eFwil7k.webp",
-      "thumbWidth": 800,
-      "thumbHeight": 450
     }
   ],
   "shorts": [
+    {
+      "id": "MUs6y0WJ9Xo",
+      "title": "Is Stilgar being played in Dune: Part Two? Javier Bardem and religious fanaticism",
+      "published": "2026-12-10T15:00:19+00:00",
+      "url": "https://www.youtube.com/shorts/MUs6y0WJ9Xo",
+      "thumb": "/assets/videos/MUs6y0WJ9Xo.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "uQ-s2vFnXrc",
+      "title": "Was Paul Atreides ever a hero? Dune: Part Three and why Frank Herbert wrote Dune Messiah",
+      "published": "2026-12-09T15:00:27+00:00",
+      "url": "https://www.youtube.com/shorts/uQ-s2vFnXrc",
+      "thumb": "/assets/videos/uQ-s2vFnXrc.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "7WFW8aaEwxs",
+      "title": "Avengers: Doomsday ends with Battleworld? Reed Richards and Secret Wars",
+      "published": "2026-12-08T15:00:36+00:00",
+      "url": "https://www.youtube.com/shorts/7WFW8aaEwxs",
+      "thumb": "/assets/videos/7WFW8aaEwxs.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "mEN_-vDSJ4Q",
+      "title": "Is Avengers: Doomsday secretly a Loki movie? Maybe the marketing is a misdirection",
+      "published": "2026-12-07T15:00:15+00:00",
+      "url": "https://www.youtube.com/shorts/mEN_-vDSJ4Q",
+      "thumb": "/assets/videos/mEN_-vDSJ4Q.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "zmVFx6BH2rM",
+      "title": "Who is the real villain in Sinners? It isn't Remmick",
+      "published": "2026-12-06T15:00:10+00:00",
+      "url": "https://www.youtube.com/shorts/zmVFx6BH2rM",
+      "thumb": "/assets/videos/zmVFx6BH2rM.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "cpBZr-qMnN8",
+      "title": "Why is Robert Downey Jr. playing Doctor Doom in Avengers: Doomsday? My answer, and Bryan's",
+      "published": "2026-12-05T15:00:07+00:00",
+      "url": "https://www.youtube.com/shorts/cpBZr-qMnN8",
+      "thumb": "/assets/videos/cpBZr-qMnN8.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "EGk3vVCnfXg",
+      "title": "Wanda Maximoff engaged to Doctor Doom? The Children's Crusade idea for Avengers: Doomsday",
+      "published": "2026-12-04T15:00:11+00:00",
+      "url": "https://www.youtube.com/shorts/EGk3vVCnfXg",
+      "thumb": "/assets/videos/EGk3vVCnfXg.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
     {
       "id": "akhoUpmqdwY",
       "title": "Loki replaces Molecule Man in Avengers: Doomsday? A Secret Wars theory",
@@ -128,69 +191,6 @@
       "published": "2026-11-25T13:30:26+00:00",
       "url": "https://www.youtube.com/shorts/bkKecn8GFa0",
       "thumb": "/assets/videos/bkKecn8GFa0.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "ANdnd7jqUSE",
-      "title": "Can Dune: Part Three win Best Picture like The Lord of the Rings: The Return of the King did?",
-      "published": "2026-11-23T17:00:34+00:00",
-      "url": "https://www.youtube.com/shorts/ANdnd7jqUSE",
-      "thumb": "/assets/videos/ANdnd7jqUSE.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "I8Fjo2r0ZDs",
-      "title": "Loki in Avengers: Doomsday has to be a core character, because he holds the multiverse together",
-      "published": "2026-11-20T17:00:36+00:00",
-      "url": "https://www.youtube.com/shorts/I8Fjo2r0ZDs",
-      "thumb": "/assets/videos/I8Fjo2r0ZDs.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "z2vd3Va0XJA",
-      "title": "Ultron is definitely like Grok, Vision is Claude: Marvel's AI characters as real chatbots",
-      "published": "2026-11-18T17:00:24+00:00",
-      "url": "https://www.youtube.com/shorts/z2vd3Va0XJA",
-      "thumb": "/assets/videos/z2vd3Va0XJA.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "eKRzX3a_iGs",
-      "title": "Should Benedict Cumberbatch's Doctor Strange stand with Doctor Doom in Avengers: Doomsday?",
-      "published": "2026-11-16T17:00:21+00:00",
-      "url": "https://www.youtube.com/shorts/eKRzX3a_iGs",
-      "thumb": "/assets/videos/eKRzX3a_iGs.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "33gRakrlU4c",
-      "title": "VisionQuest finale: Robert Downey Jr.'s Doctor Doom tells Wanda Maximoff her powers will be his",
-      "published": "2026-11-13T17:00:07+00:00",
-      "url": "https://www.youtube.com/shorts/33gRakrlU4c",
-      "thumb": "/assets/videos/33gRakrlU4c.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "r2nPWMMU3hI",
-      "title": "Montreal to Banff: From City Life to Wild Beauty | Part 10",
-      "published": "2026-06-30T08:40:43+00:00",
-      "url": "https://www.youtube.com/shorts/r2nPWMMU3hI",
-      "thumb": "/assets/videos/r2nPWMMU3hI.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "i41Jq_Xa8_g",
-      "title": "Montreal to Banff: From City Life to Wild Beauty | Part 9",
-      "published": "2026-06-30T08:40:31+00:00",
-      "url": "https://www.youtube.com/shorts/i41Jq_Xa8_g",
-      "thumb": "/assets/videos/i41Jq_Xa8_g.webp",
       "thumbWidth": 405,
       "thumbHeight": 720
     }
