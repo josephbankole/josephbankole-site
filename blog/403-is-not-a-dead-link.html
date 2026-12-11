@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tHd4qJ0R/vQfI0CbRTiL3XGSi+Tun7VhOcDbx08aLKA=' https://*.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.posthog.com; worker-src 'self' blob: data:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<title>A 403 is not a dead link: read the body before flagging it</title>
+<meta name="description" content="A link check found 21 non-2xx responses in 177 links and none dead. How to tell bot walls, rate limits and 500s from real link rot." />
+<meta name="theme-color" content="#04123F" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://josephbankole.ca/blog/403-is-not-a-dead-link.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Joseph Bankole" />
+<meta property="og:title" content="A 403 is not a dead link: read the body before flagging it" />
+<meta property="og:description" content="A link check found 21 non-2xx responses in 177 links and none dead. How to tell bot walls, rate limits and 500s from real link rot." />
+<meta property="og:url" content="https://josephbankole.ca/blog/403-is-not-a-dead-link.html" />
+<meta property="og:image" content="https://josephbankole.ca/assets/og/default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="article:published_time" content="2026-12-11T14:00:00-05:00" />
+<meta property="article:modified_time" content="2026-12-11T14:00:00-05:00" />
+<meta property="article:author" content="Joseph Bankole" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="A 403 is not a dead link: read the body before flagging it" />
+<meta name="twitter:description" content="A link check found 21 non-2xx responses in 177 links and none dead. How to tell bot walls, rate limits and 500s from real link rot." />
+<meta name="twitter:image" content="https://josephbankole.ca/assets/og/default.png" />
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+<link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400..600&family=Oswald:wght@400..600&display=swap" rel="stylesheet" />
+<link rel="alternate" type="application/rss+xml" title="Joseph Bankole &#183; news desk" href="/news-feed.xml" />
+<link rel="alternate" type="application/rss+xml" title="Joseph Bankole &#183; field notes" href="/feed.xml" />
+<link rel="stylesheet" href="/assets/style.css" />
+<script>document.documentElement.className+=" js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "A 403 is not a dead link: read the body before flagging it",
+      "description": "A link check found 21 non-2xx responses in 177 links and none dead. How to tell bot walls, rate limits and 500s from real link rot.",
+      "image": [
+        "https://josephbankole.ca/assets/og/default.png"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Joseph Bankole",
+        "@id": "https://josephbankole.ca/#person",
+        "url": "https://josephbankole.ca/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Joseph Bankole",
+        "url": "https://josephbankole.ca/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://josephbankole.ca/apple-touch-icon.png"
+        }
+      },
+      "wordCount": 922,
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://josephbankole.ca/#website"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://josephbankole.ca/blog/403-is-not-a-dead-link.html"
+      },
+      "datePublished": "2026-12-11T14:00:00-05:00",
+      "dateModified": "2026-12-11T14:00:00-05:00",
+      "articleSection": "Payments and applied AI"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://josephbankole.ca/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Field notes",
+          "item": "https://josephbankole.ca/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "A 403 is not a dead link: read the body before flagging it",
+          "item": "https://josephbankole.ca/blog/403-is-not-a-dead-link.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Primary">
+  <a class="brand" href="/"><img class="brand-mark" src="/assets/brand/jb-slate.svg" alt="" width="40" height="33" /> JOSEPH&nbsp;BANKOLE</a>
+  <div class="nav-links">
+    <a href="/about/">About</a><a href="/film-tv/">Film &amp; TV</a><a href="/blog/" aria-current="page">Blog</a><a href="/news/">News</a><a href="/answers/">Answers</a><a href="/#projects">Projects</a>
+    <a class="btn" data-location="blog-nav" href="https://www.threads.com/@thearchv.ai" target="_blank" rel="noopener">Threads</a>
+  </div>
+</nav>
+
+<main id="main">
+<article class="article">
+  <header class="article-head wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">&rsaquo;</span> <a href="/blog/">Field notes</a></nav>
+    <span class="index">Build in public</span>
+    <h1>A 403 is not a dead link: read the body before flagging it</h1>
+    <p class="article-meta"><span class="byline">Joseph Bankole</span><time datetime="2026-12-11">11 December 2026</time><span>4 min read</span><span>Link checking &middot; HTTP</span></p>
+  </header>
+
+  <div class="article-body wrap">
+    <div class="prose">
+      <p>On 27 November the desk that keeps this site current requested the 177 external links cited across its field notes and answers pages. Twenty-one came back with something other than a 2xx status. Every one of the 21 was a 403 or a 429, and the pass recorded zero dead links.</p>
+
+      <p>A checker that files every non-2xx as broken would have opened 21 repair jobs that morning, each ending at a page that was still there. The desk's run notes name the regulars by host. LinkedIn answers a HEAD request with 405 and anything it takes for a bot with 999. The two Google font hosts return 404 to a bare request, because the site names them only as preconnect hints and never links a page there. Each goes on what the desk calls its settled list, beside the evidence that the page was alive.</p>
+
+      <h2>What the status code claims</h2>
+
+      <p>A status code is the server's account of one request, from one client, at one moment. RFC 9110, the IETF's current specification of HTTP semantics, defines 403 as a server that &ldquo;understood the request but refuses to fulfill it&rdquo; <a href="#src-2" aria-label="Source 2">[2]</a>. Refusal says nothing about whether the resource exists. Even 404 is hedged in the same document, which says the code does not tell a client whether the missing representation is gone for good or only for now <a href="#src-3" aria-label="Source 3">[3]</a>.</p>
+
+      <p>429 comes from RFC 6585, which defines it as too many requests in a given amount of time and lets the server attach a Retry-After header saying how long to wait <a href="#src-5" aria-label="Source 5">[5]</a>. A checker that fires 177 requests in a burst, several of them at the same host, is the exact client that code was written for.</p>
+
+      <p>LinkedIn's 999 sits outside the standard altogether. RFC 9110 puts every valid status code between 100 and 599 inclusive, and tells a client to treat a code it does not recognise as the x00 of its class, read from the first digit <a href="#src-1" aria-label="Source 1">[1]</a>. There is no 9xx class. A 999 is a private note from one company's bot defences, and the only honest entry for it in a link report is &ldquo;unanswered&rdquo;.</p>
+
+      <h2>A 500 that carried the whole page</h2>
+
+      <p>The case that breaks status-only logic most cleanly came from a payments company's site. Its page answered 500, the standard's code for an unexpected condition that stopped the server fulfilling the request <a href="#src-4" aria-label="Source 4">[4]</a>, and served the full article in the same response. The desk re-read the body and settled the link as live. The status line and the content disagreed, and the content is what a reader clicking through would get.</p>
+
+      <p>Cloudflare marks one kind of wall in the response itself. Its documentation says a challenge page response carries a <code>cf-mitigated</code> header set to <code>challenge</code> for every challenge type, and that the response is <code>text/html</code> whatever resource was requested <a href="#src-6" aria-label="Source 6">[6]</a>. A checker that asked for a PDF and got HTML with that header has met a gate, and an ordinary 404 page does not send it.</p>
+
+      <h2>A triage that reads the body</h2>
+
+      <p>The desk's freshness pass marks a link dead only when the evidence agrees from more than one direction. The rules carry over to any link checker:</p>
+      <ul>
+        <li>Send GET and keep the body. HEAD is defined as GET with no content in the response <a href="#src-7" aria-label="Source 7">[7]</a>, which leaves nothing to inspect, and it is the method some hosts refuse outright, as LinkedIn's 405 shows.</li>
+        <li>Sort by what the code claims. 403, 429, 999 and any response carrying <code>cf-mitigated</code> go in a walled bucket, never the dead one. 404 and 410 go to candidates. A 5xx goes to a re-read.</li>
+        <li>Settle a walled link by a second route, such as another fetcher or a browser session, and by finding the expected headline in the body. Record which proof settled it and on what date, so the next run can skip the argument.</li>
+        <li>Honour Retry-After and space requests per host, so the checker stops manufacturing its own 429s.</li>
+        <li>For a 5xx, compare the body with the page that was cited. A large body holding the article is live. A short error page is a candidate.</li>
+        <li>Before calling a candidate dead, request the domain root. A 404 under a working root is one broken link to fix. When the root fails too, the whole source needs replacing with a new citation.</li>
+        <li>Report three numbers, live, walled and dead, so a run summary cannot let a bot wall stand in for link rot.</li>
+      </ul>
+
+      <p>Two earlier notes here met the same gap from other angles. A <a href="/blog/a-read-back-that-proved-nothing.html">read-back that proved nothing</a> checked a field that had changed after the write, and a <a href="/blog/canary-test-your-lint-rules.html">content lint exited 0</a> on a sentence it bans. In both cases the run reported on a signal and never opened the thing the signal described.</p>
+
+      <p>Rot does turn up. A September review of the site found one cited payments news domain, paymentweek.com, answering 525 on the article and on the domain root. Cloudflare's documentation describes 525 as a failed SSL handshake between Cloudflare and the origin web server <a href="#src-8" aria-label="Source 8">[8]</a>.</p>
+
+      <h2>Sources</h2>
+      <ol>
+        <li id="src-1">IETF, RFC 9110 HTTP Semantics, <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15">Section 15, Status Codes</a></li>
+        <li id="src-2">IETF, RFC 9110 HTTP Semantics, <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.4">Section 15.5.4, 403 Forbidden</a></li>
+        <li id="src-3">IETF, RFC 9110 HTTP Semantics, <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.5">Section 15.5.5, 404 Not Found</a></li>
+        <li id="src-4">IETF, RFC 9110 HTTP Semantics, <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.1">Section 15.6.1, 500 Internal Server Error</a></li>
+        <li id="src-5">IETF, RFC 6585 Additional HTTP Status Codes, <a href="https://www.rfc-editor.org/rfc/rfc6585.html#section-4">Section 4, 429 Too Many Requests</a></li>
+        <li id="src-6">Cloudflare documentation, <a href="https://developers.cloudflare.com/cloudflare-challenges/challenge-types/challenge-pages/detect-response/">Detect a Challenge Page response</a></li>
+        <li id="src-7">IETF, RFC 9110 HTTP Semantics, <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.2">Section 9.3.2, HEAD</a></li>
+        <li id="src-8">Cloudflare documentation, <a href="https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525/">Error 525</a></li>
+      </ol>
+    </div>
+  </div>
+</article>
+
+<div class="article-tail wrap">
+  <nav class="pager" aria-label="Neighbouring posts">
+    <a class="pager-prev" href="/blog/canary-test-your-lint-rules.html"><span class="pager-dir">&larr; Earlier post</span><span class="pager-ttl">Canary-test your lint rules: exit 0 missed a banned phrase</span><span class="pager-date">27 Nov 2026</span></a>
+  </nav>
+  <section class="related" aria-labelledby="related-h" data-generated="latest">
+    <h2 id="related-h">Latest field notes</h2>
+    <div class="postlist">
+        <a class="post-row" href="/blog/mktemp-ignores-tmpdir-on-macos.html">
+          <time class="date" datetime="2026-11-20">Nov 2026</time>
+          <span class="ttl">macOS mktemp ignored TMPDIR and a sandboxed build failed<span>On macOS a bare mktemp -d ignores TMPDIR and writes to /var/folders. How that broke a sandboxed build, what the man page says, and the one-line fix.</span></span>
+          <span class="arrow">&rarr;</span>
+        </a>
+        <a class="post-row" href="/blog/check-the-budget-before-the-job.html">
+          <time class="date" datetime="2026-11-13">Nov 2026</time>
+          <span class="ttl">Check the usage budget before a scheduled AI job starts<span>A scheduled AI job should read its plan usage before the heavy work and hold cleanly. Where the check goes, what threshold, and what a hold must leave.</span></span>
+          <span class="arrow">&rarr;</span>
+        </a>
+        <a class="post-row" href="/blog/builder-reads-its-own-output.html">
+          <time class="date" datetime="2026-11-06">Nov 2026</time>
+          <span class="ttl">A build that reads its own output cut 99 rows to one<span>Splitting one div in two made a static site build rewrite a 99-row news hub to a single row. What to assert when a generator reads its own output.</span></span>
+          <span class="arrow">&rarr;</span>
+        </a>
+    </div>
+  </section>
+  <section class="subband" aria-labelledby="sub-h">
+    <h2 id="sub-h">@thearchv.ai on Threads</h2>
+    <p>One AI story most days, with its sources named.</p>
+    <a class="btn" data-location="blog-article" href="https://www.threads.com/@thearchv.ai" target="_blank" rel="noopener">Follow on Threads</a>
+  </section>
+  <nav class="hublinks" aria-label="Sections of this site">
+    <a href="/news/"><span class="hl-t">The news desk</span><span class="hl-d">A running brief on agentic commerce and payments, with every source named.</span></a>
+    <a href="/blog/"><span class="hl-t">Field notes</span><span class="hl-d">What breaks when payment systems and AI agents run in production.</span></a>
+    <a href="/answers/"><span class="hl-t">Answers</span><span class="hl-d">Short definitions of the terms that keep coming up.</span></a>
+    <a href="/film-tv/"><span class="hl-t">Film &amp; TV</span><span class="hl-d">Videos from the @jobankole channel and writing on what is out now.</span></a>
+  </nav>
+</div>
+</main>
+
+<footer>
+  <div class="foot">
+    <div class="fcol">
+      <span class="footmark"><img class="brand-mark" src="/assets/brand/jb-slate.svg" alt="" width="40" height="33" /> JOSEPH BANKOLE</span>
+      <span class="copy">AI engineer &middot; film and TV &middot; Montreal</span>
+    </div>
+    <div class="fcol fcol-end">
+      <a href="/about/">About</a>
+      <a href="/film-tv/">Film &amp; TV</a>
+      <a href="/news/">News desk</a>
+      <a href="/blog/">Field notes</a>
+      <a href="/answers/">Answers</a>
+      <a href="https://www.youtube.com/@jobankole" target="_blank" rel="noopener">YouTube</a>
+      <a data-location="blog-footer" href="https://www.threads.com/@thearchv.ai" target="_blank" rel="noopener">Threads</a>
+      <a href="https://www.linkedin.com/in/joseph-bankole/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="mailto:partnerships@josephbankole.ca?subject=Enquiry%20(josephbankole.ca)">Contact</a>
+    </div>
+  </div>
+  <div class="foot foot-legal"><span class="copy">&copy; 2026 Joseph Bankole. All rights reserved.</span></div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/analytics.js" defer></script>
+</body>
+</html>

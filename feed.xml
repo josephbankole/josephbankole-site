@@ -5,8 +5,61 @@
   <link>https://josephbankole.ca</link>
   <description>Field notes by Joseph Bankole on payment infrastructure, ISO 20022 migrations and running AI agents in production, written up from the work itself.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 27 Nov 2026 17:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 19:00:00 GMT</lastBuildDate>
   <atom:link href="https://josephbankole.ca/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>A 403 is not a dead link: read the body before flagging it</title>
+    <link>https://josephbankole.ca/blog/403-is-not-a-dead-link.html</link>
+    <guid>https://josephbankole.ca/blog/403-is-not-a-dead-link.html</guid>
+    <pubDate>Fri, 11 Dec 2026 19:00:00 GMT</pubDate>
+    <description>A link check found 21 non-2xx responses in 177 links and none dead. How to tell bot walls, rate limits and 500s from real link rot.</description>
+    <content:encoded><![CDATA[<p>On 27 November the desk that keeps this site current requested the 177 external links cited across its field notes and answers pages. Twenty-one came back with something other than a 2xx status. Every one of the 21 was a 403 or a 429, and the pass recorded zero dead links.</p>
+
+      <p>A checker that files every non-2xx as broken would have opened 21 repair jobs that morning, each ending at a page that was still there. The desk's run notes name the regulars by host. LinkedIn answers a HEAD request with 405 and anything it takes for a bot with 999. The two Google font hosts return 404 to a bare request, because the site names them only as preconnect hints and never links a page there. Each goes on what the desk calls its settled list, beside the evidence that the page was alive.</p>
+
+      <h2>What the status code claims</h2>
+
+      <p>A status code is the server's account of one request, from one client, at one moment. RFC 9110, the IETF's current specification of HTTP semantics, defines 403 as a server that &ldquo;understood the request but refuses to fulfill it&rdquo; <a href="#src-2" aria-label="Source 2">[2]</a>. Refusal says nothing about whether the resource exists. Even 404 is hedged in the same document, which says the code does not tell a client whether the missing representation is gone for good or only for now <a href="#src-3" aria-label="Source 3">[3]</a>.</p>
+
+      <p>429 comes from RFC 6585, which defines it as too many requests in a given amount of time and lets the server attach a Retry-After header saying how long to wait <a href="#src-5" aria-label="Source 5">[5]</a>. A checker that fires 177 requests in a burst, several of them at the same host, is the exact client that code was written for.</p>
+
+      <p>LinkedIn's 999 sits outside the standard altogether. RFC 9110 puts every valid status code between 100 and 599 inclusive, and tells a client to treat a code it does not recognise as the x00 of its class, read from the first digit <a href="#src-1" aria-label="Source 1">[1]</a>. There is no 9xx class. A 999 is a private note from one company's bot defences, and the only honest entry for it in a link report is &ldquo;unanswered&rdquo;.</p>
+
+      <h2>A 500 that carried the whole page</h2>
+
+      <p>The case that breaks status-only logic most cleanly came from a payments company's site. Its page answered 500, the standard's code for an unexpected condition that stopped the server fulfilling the request <a href="#src-4" aria-label="Source 4">[4]</a>, and served the full article in the same response. The desk re-read the body and settled the link as live. The status line and the content disagreed, and the content is what a reader clicking through would get.</p>
+
+      <p>Cloudflare marks one kind of wall in the response itself. Its documentation says a challenge page response carries a <code>cf-mitigated</code> header set to <code>challenge</code> for every challenge type, and that the response is <code>text/html</code> whatever resource was requested <a href="#src-6" aria-label="Source 6">[6]</a>. A checker that asked for a PDF and got HTML with that header has met a gate, and an ordinary 404 page does not send it.</p>
+
+      <h2>A triage that reads the body</h2>
+
+      <p>The desk's freshness pass marks a link dead only when the evidence agrees from more than one direction. The rules carry over to any link checker:</p>
+      <ul>
+        <li>Send GET and keep the body. HEAD is defined as GET with no content in the response <a href="#src-7" aria-label="Source 7">[7]</a>, which leaves nothing to inspect, and it is the method some hosts refuse outright, as LinkedIn's 405 shows.</li>
+        <li>Sort by what the code claims. 403, 429, 999 and any response carrying <code>cf-mitigated</code> go in a walled bucket, never the dead one. 404 and 410 go to candidates. A 5xx goes to a re-read.</li>
+        <li>Settle a walled link by a second route, such as another fetcher or a browser session, and by finding the expected headline in the body. Record which proof settled it and on what date, so the next run can skip the argument.</li>
+        <li>Honour Retry-After and space requests per host, so the checker stops manufacturing its own 429s.</li>
+        <li>For a 5xx, compare the body with the page that was cited. A large body holding the article is live. A short error page is a candidate.</li>
+        <li>Before calling a candidate dead, request the domain root. A 404 under a working root is one broken link to fix. When the root fails too, the whole source needs replacing with a new citation.</li>
+        <li>Report three numbers, live, walled and dead, so a run summary cannot let a bot wall stand in for link rot.</li>
+      </ul>
+
+      <p>Two earlier notes here met the same gap from other angles. A <a href="https://josephbankole.ca/blog/a-read-back-that-proved-nothing.html">read-back that proved nothing</a> checked a field that had changed after the write, and a <a href="https://josephbankole.ca/blog/canary-test-your-lint-rules.html">content lint exited 0</a> on a sentence it bans. In both cases the run reported on a signal and never opened the thing the signal described.</p>
+
+      <p>Rot does turn up. A September review of the site found one cited payments news domain, paymentweek.com, answering 525 on the article and on the domain root. Cloudflare's documentation describes 525 as a failed SSL handshake between Cloudflare and the origin web server <a href="#src-8" aria-label="Source 8">[8]</a>.</p>
+
+      <h2>Sources</h2>
+      <ol>
+        <li id="src-1">IETF, RFC 9110 HTTP Semantics, <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15">Section 15, Status Codes</a></li>
+        <li id="src-2">IETF, RFC 9110 HTTP Semantics, <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.4">Section 15.5.4, 403 Forbidden</a></li>
+        <li id="src-3">IETF, RFC 9110 HTTP Semantics, <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.5">Section 15.5.5, 404 Not Found</a></li>
+        <li id="src-4">IETF, RFC 9110 HTTP Semantics, <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.1">Section 15.6.1, 500 Internal Server Error</a></li>
+        <li id="src-5">IETF, RFC 6585 Additional HTTP Status Codes, <a href="https://www.rfc-editor.org/rfc/rfc6585.html#section-4">Section 4, 429 Too Many Requests</a></li>
+        <li id="src-6">Cloudflare documentation, <a href="https://developers.cloudflare.com/cloudflare-challenges/challenge-types/challenge-pages/detect-response/">Detect a Challenge Page response</a></li>
+        <li id="src-7">IETF, RFC 9110 HTTP Semantics, <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.2">Section 9.3.2, HEAD</a></li>
+        <li id="src-8">Cloudflare documentation, <a href="https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525/">Error 525</a></li>
+      </ol>]]></content:encoded>
+  </item>
   <item>
     <title>Canary-test your lint rules: exit 0 missed a banned phrase</title>
     <link>https://josephbankole.ca/blog/canary-test-your-lint-rules.html</link>
