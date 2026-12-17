@@ -1,8 +1,17 @@
 {
   "schema": "jb-videos/1",
-  "fetchedAt": "2026-12-11T14:14:09Z",
+  "fetchedAt": "2026-12-17T00:14:15Z",
   "channel": "https://www.youtube.com/@jobankole",
   "long": [
+    {
+      "id": "kaTkRXbDMyM",
+      "title": "Avengers: Doomsday predictions: Doctor Doom's face, the Sentry and the Tony Stark theory",
+      "published": "2026-12-15T17:00:27+00:00",
+      "url": "https://www.youtube.com/watch?v=kaTkRXbDMyM",
+      "thumb": "/assets/videos/kaTkRXbDMyM.webp",
+      "thumbWidth": 800,
+      "thumbHeight": 450
+    },
     {
       "id": "7b-7SyZzxaA",
       "title": "3 Things I Love About Dune: Part Two (Stilgar, IMAX and Timothée Chalamet's Speech)",
@@ -74,18 +83,63 @@
       "thumb": "/assets/videos/33lhUYTRex8.webp",
       "thumbWidth": 800,
       "thumbHeight": 450
-    },
-    {
-      "id": "O7BMf-zEQNo",
-      "title": "The Odyssey, Dune: Part Three and Godzilla Minus One, Plus Our Favourite Films of All Time",
-      "published": "2026-11-05T17:00:18+00:00",
-      "url": "https://www.youtube.com/watch?v=O7BMf-zEQNo",
-      "thumb": "/assets/videos/O7BMf-zEQNo.webp",
-      "thumbWidth": 800,
-      "thumbHeight": 450
     }
   ],
   "shorts": [
+    {
+      "id": "UdnTKX_QbTE",
+      "title": "How Avengers: Doomsday gets to Secret Wars, Battleworld and God Emperor Doom",
+      "published": "2026-12-16T15:00:24+00:00",
+      "url": "https://www.youtube.com/shorts/UdnTKX_QbTE",
+      "thumb": "/assets/videos/UdnTKX_QbTE.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "bcunuxUBgQA",
+      "title": "Tobey Maguire working for Doctor Doom in Avengers: Doomsday?",
+      "published": "2026-12-15T15:00:14+00:00",
+      "url": "https://www.youtube.com/shorts/bcunuxUBgQA",
+      "thumb": "/assets/videos/bcunuxUBgQA.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "Hei1u3sdxmM",
+      "title": "Is Spider-Man Hidden in the Doctor Doom Posters? Avengers: Doomsday Theory",
+      "published": "2026-12-14T15:00:05+00:00",
+      "url": "https://www.youtube.com/shorts/Hei1u3sdxmM",
+      "thumb": "/assets/videos/Hei1u3sdxmM.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "6lGyN_3yb0U",
+      "title": "Will the New Avengers survive Avengers: Doomsday? \"There's nothing you can do in this fight\"",
+      "published": "2026-12-13T15:00:37+00:00",
+      "url": "https://www.youtube.com/shorts/6lGyN_3yb0U",
+      "thumb": "/assets/videos/6lGyN_3yb0U.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "dVfxsH07Kl0",
+      "title": "Is Sentry the secret weapon against Doctor Doom in Avengers: Doomsday?",
+      "published": "2026-12-12T15:00:23+00:00",
+      "url": "https://www.youtube.com/shorts/dVfxsH07Kl0",
+      "thumb": "/assets/videos/dVfxsH07Kl0.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "Be815cTPOJQ",
+      "title": "Michael B. Jordan's mother didn't recognize him in Sinners",
+      "published": "2026-12-11T15:00:13+00:00",
+      "url": "https://www.youtube.com/shorts/Be815cTPOJQ",
+      "thumb": "/assets/videos/Be815cTPOJQ.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
     {
       "id": "MUs6y0WJ9Xo",
       "title": "Is Stilgar being played in Dune: Part Two? Javier Bardem and religious fanaticism",
@@ -137,60 +191,6 @@
       "published": "2026-12-05T15:00:07+00:00",
       "url": "https://www.youtube.com/shorts/cpBZr-qMnN8",
       "thumb": "/assets/videos/cpBZr-qMnN8.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "EGk3vVCnfXg",
-      "title": "Wanda Maximoff engaged to Doctor Doom? The Children's Crusade idea for Avengers: Doomsday",
-      "published": "2026-12-04T15:00:11+00:00",
-      "url": "https://www.youtube.com/shorts/EGk3vVCnfXg",
-      "thumb": "/assets/videos/EGk3vVCnfXg.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "akhoUpmqdwY",
-      "title": "Loki replaces Molecule Man in Avengers: Doomsday? A Secret Wars theory",
-      "published": "2026-12-03T15:00:02+00:00",
-      "url": "https://www.youtube.com/shorts/akhoUpmqdwY",
-      "thumb": "/assets/videos/akhoUpmqdwY.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "vIVjRGo44aA",
-      "title": "Marvel movies lately feel kind of redundant, and I keep coming back to Multiverse of Madness",
-      "published": "2026-12-02T15:00:21+00:00",
-      "url": "https://www.youtube.com/shorts/vIVjRGo44aA",
-      "thumb": "/assets/videos/vIVjRGo44aA.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "IcTfN-ZUJAg",
-      "title": "Thor and Loki in Avengers: Doomsday, and why I'd love Thor to be proud of Loki",
-      "published": "2026-11-30T15:00:11+00:00",
-      "url": "https://www.youtube.com/shorts/IcTfN-ZUJAg",
-      "thumb": "/assets/videos/IcTfN-ZUJAg.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "MQJSMd93FaM",
-      "title": "Tom Cruise's speech in Digger (2026): are we part of the problem?",
-      "published": "2026-11-27T13:30:15+00:00",
-      "url": "https://www.youtube.com/shorts/MQJSMd93FaM",
-      "thumb": "/assets/videos/MQJSMd93FaM.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "bkKecn8GFa0",
-      "title": "Is Franklin Richards the most powerful Marvel character going into Avengers: Doomsday?",
-      "published": "2026-11-25T13:30:26+00:00",
-      "url": "https://www.youtube.com/shorts/bkKecn8GFa0",
-      "thumb": "/assets/videos/bkKecn8GFa0.webp",
       "thumbWidth": 405,
       "thumbHeight": 720
     }
