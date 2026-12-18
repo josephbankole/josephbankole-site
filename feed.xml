@@ -5,8 +5,61 @@
   <link>https://josephbankole.ca</link>
   <description>Field notes by Joseph Bankole on payment infrastructure, ISO 20022 migrations and running AI agents in production, written up from the work itself.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 11 Dec 2026 19:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 14:09:00 GMT</lastBuildDate>
   <atom:link href="https://josephbankole.ca/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>Where should an AI shopping agent's spending limit live?</title>
+    <link>https://josephbankole.ca/blog/ai-agent-spending-limits.html</link>
+    <guid>https://josephbankole.ca/blog/ai-agent-spending-limits.html</guid>
+    <pubDate>Fri, 18 Dec 2026 14:09:00 GMT</pubDate>
+    <description>AWS, Emirates NBD, Pine Labs and Meta put AI agent spending limits in four different places. What to ask about yours before you ship an agent checkout.</description>
+    <content:encoded><![CDATA[<p>Four companies have announced controls for AI shopping agents since 9 December, and each one put the spending limit somewhere different. AWS put it in the checkout platform, Emirates NBD in the bank app that issues the card, Pine Labs in the money itself and Meta in the agent. Each announcement says the user stays in control, and each means something different by it.</p>
+
+      <p>If you are building an agent that pays, or a checkout that agents will use, ask which party enforces the limit, in what unit, and whether the agent&#39;s own code can reach it.</p>
+
+      <h2>In the checkout platform</h2>
+
+      <p>AWS set out how AgentCore payments handles agentic commerce in a blog post on 9 December, with Stripe, PayPal and Amazon Pay at launch <a href="#src-1" aria-label="Source 1">[1]</a>. The agent can suggest a cart, but only the buyer can approve it, and if the cart changes the buyer has to approve again. Merchants can set their own caps, such as a maximum for any single purchase, and AgentCore checks them before every payment. When the buyer approves, the service signs a record of the merchant, the item count and the total, and no payment can start without a matching record <a href="#src-1" aria-label="Source 1">[1]</a>. Merchants keep their existing dispute processes and add the signed approval as evidence <a href="#src-1" aria-label="Source 1">[1]</a>.</p>
+
+      <p>The limit here is one approved cart. It is the tightest of the four, and it lives in a service the agent calls but does not run.</p>
+
+      <h2>At the card issuer</h2>
+
+      <p>Emirates NBD launched an Agentic Control Centre in its ENBD X app on 18 December <a href="#src-2" aria-label="Source 2">[2]</a>. Cardholders see which agents are connected to their cards, set a monthly limit and a per-transaction limit, and follow the purchases agents make <a href="#src-2" aria-label="Source 2">[2]</a>. The bank authorises the payment, so the limit sits with the party that says yes or no to the money. What the report does not say is what a cardholder sees when an agent runs into that limit halfway through a purchase, and that screen is where an issuer-side limit turns into a support call.</p>
+
+      <h2>In the money itself</h2>
+
+      <p>Pine Labs opened a waitlist on 15 December for Staq Wallet, a prepaid wallet in India that agents pay from <a href="#src-3" aria-label="Source 3">[3]</a>. The user loads it, starting with UPI, and the balance is a hard ceiling. Each agent is connected with its own limit and time window, gets a one-time credential for the exact checkout amount that expires in minutes, and the payment waits for the user to approve it in the app <a href="#src-3" aria-label="Source 3">[3]</a>. Pine Labs states the threat model plainly: even if a website tricks the agent, it cannot spend beyond its limit or without the user&#39;s approval <a href="#src-3" aria-label="Source 3">[3]</a>.</p>
+
+      <h2>In the agent</h2>
+
+      <p>Meta&#39;s Muse, which reached India on 17 December, asks for the user&#39;s approval before it acts, and keeps credentials for connected services in a cloud machine that Meta says cannot see passwords or payment methods <a href="#src-4" aria-label="Source 4">[4]</a>. The control here is the agent&#39;s own behaviour. That is a real control, but it is the one most exposed to the agent being wrong, because the software that decides whether to ask is the same software that wants to buy.</p>
+
+      <h2>One word, six units</h2>
+
+      <p>Line the four up and the word &ldquo;limit&rdquo; covers a single approved cart, a per-purchase cap set by the merchant, a monthly total and a per-transaction amount set by the cardholder, and a wallet balance with a per-agent ceiling inside it. A user who sets a number in one place has no reason to think it binds anywhere else, and for the most part it does not. An agent connected to an Emirates NBD card and checking out through AgentCore would face two separate sets of limits, held by two separate parties, neither of which knows the other&#39;s number. Who pays when one of those layers lets a bad purchase through is a separate question, covered on the <a href="https://josephbankole.ca/answers/ai-agent-purchase-liability/">agent purchase liability</a> page.</p>
+
+      <h2>What to ask before you ship</h2>
+
+      <ul>
+        <li>Who enforces the limit, and can any code the agent runs change it? A cap in the issuer or the wallet survives a compromised agent. A cap in the agent&#39;s prompt does not.</li>
+        <li>What is the unit: one cart, one purchase, a period, a balance? Write it down in the user&#39;s terms, because they will assume their own.</li>
+        <li>What happens when the cart changes after approval? AgentCore asks again. Decide whether yours does.</li>
+        <li>What does the user see when the agent hits the limit mid-purchase? The Emirates NBD report does not say, so decide it before your users find out.</li>
+        <li>What record survives for a dispute? AgentCore&#39;s signed approval of merchant, item count and total is the most specific of the four.</li>
+        <li>Can the user stop one agent without cancelling the card? Pine Labs lets users pause or remove a single agent, and Emirates NBD lets cardholders review and manage each connected agent <a href="#src-2" aria-label="Source 2">[2]</a> <a href="#src-3" aria-label="Source 3">[3]</a>.</li>
+      </ul>
+
+      <p>The site&#39;s <a href="https://josephbankole.ca/news/2026-12-18-agentic-commerce.html">18 December brief</a> covers the bank and wallet launches as news. Four controls, four places to put them, and an agent that crosses two of them in one checkout answers to whichever says no first.</p>
+
+      <h2>Sources</h2>
+      <ol>
+        <li id="src-1">AWS Machine Learning Blog, <a href="https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay">AgentCore payments now supports agentic commerce, with Stripe, PayPal and Amazon Pay</a>, 9 December 2026</li>
+        <li id="src-2">The Paypers, <a href="https://thepaypers.com/payments/news/emirates-nbd-launches-agentic-commerce-controls-and-payment-passkeys">Emirates NBD launches agentic commerce controls and payment passkeys</a>, 18 December 2026</li>
+        <li id="src-3">Pine Labs, <a href="https://www.pinelabs.com/blog/introducing-pine-labs-staq-wallet-ai-agent-payments">Introducing Pine Labs Staq Wallet: Let AI agents pay, while you stay in control</a>, 15 December 2026</li>
+        <li id="src-4">The Paypers, <a href="https://thepaypers.com/payments/news/meta-launches-muse-ai-agent-in-india-with-local-brand-connectors">Meta launches Muse AI agent in India with local brand connectors</a>, 17 December 2026</li>
+      </ol>]]></content:encoded>
+  </item>
   <item>
     <title>A 403 is not a dead link: read the body before flagging it</title>
     <link>https://josephbankole.ca/blog/403-is-not-a-dead-link.html</link>
