@@ -1,8 +1,17 @@
 {
   "schema": "jb-videos/1",
-  "fetchedAt": "2026-12-18T14:09:45Z",
+  "fetchedAt": "2026-12-22T14:05:41Z",
   "channel": "https://www.youtube.com/@jobankole",
   "long": [
+    {
+      "id": "MQgLUhhVVhU",
+      "title": "Avengers: Doomsday Review, No Spoilers: Why I'm Giving It a 6 out of 10",
+      "published": "2026-12-21T17:00:20+00:00",
+      "url": "https://www.youtube.com/watch?v=MQgLUhhVVhU",
+      "thumb": "/assets/videos/MQgLUhhVVhU.webp",
+      "thumbWidth": 800,
+      "thumbHeight": 450
+    },
     {
       "id": "842JYAyGbyE",
       "title": "Dune: Part Three Review, Seen Early in IMAX: 3 Reasons I Loved It (No Spoilers Until 2:36)",
@@ -74,18 +83,72 @@
       "thumb": "/assets/videos/7b1LEoZBN-k.webp",
       "thumbWidth": 800,
       "thumbHeight": 450
-    },
-    {
-      "id": "_g-qbm_OMiA",
-      "title": "Why Robert Downey Jr. has to be Doctor Doom, and who stands with him in Avengers: Doomsday",
-      "published": "2026-11-12T17:00:02+00:00",
-      "url": "https://www.youtube.com/watch?v=_g-qbm_OMiA",
-      "thumb": "/assets/videos/_g-qbm_OMiA.webp",
-      "thumbWidth": 800,
-      "thumbHeight": 450
     }
   ],
   "shorts": [
+    {
+      "id": "Nwzg28q1CTA",
+      "title": "Avengers: Doomsday spoilers: Sue Storm is scary powerful",
+      "published": "2026-12-21T23:00:07+00:00",
+      "url": "https://www.youtube.com/shorts/Nwzg28q1CTA",
+      "thumb": "/assets/videos/Nwzg28q1CTA.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "e70IgPQJQxk",
+      "title": "Avengers: Doomsday: Ian McKellen's Magneto was amazing (no spoilers)",
+      "published": "2026-12-20T20:00:38+00:00",
+      "url": "https://www.youtube.com/shorts/e70IgPQJQxk",
+      "thumb": "/assets/videos/e70IgPQJQxk.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "0HctxSF96JM",
+      "title": "Did the Avengers: Doomsday trailers give too much away? (no spoilers)",
+      "published": "2026-12-20T14:00:24+00:00",
+      "url": "https://www.youtube.com/shorts/0HctxSF96JM",
+      "thumb": "/assets/videos/0HctxSF96JM.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "duf6ES-mnDU",
+      "title": "Avengers: Doomsday review (no spoilers): I give it a 6 out of 10",
+      "published": "2026-12-19T20:00:23+00:00",
+      "url": "https://www.youtube.com/shorts/duf6ES-mnDU",
+      "thumb": "/assets/videos/duf6ES-mnDU.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "9okVV9RQcSI",
+      "title": "Avengers: Doomsday vs Multiverse of Madness: Sam Raimi made the better incursion movie",
+      "published": "2026-12-19T14:00:08+00:00",
+      "url": "https://www.youtube.com/shorts/9okVV9RQcSI",
+      "thumb": "/assets/videos/9okVV9RQcSI.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "jJTpAlohxTs",
+      "title": "Will Avengers: Doomsday be any good? It's just a superhero movie",
+      "published": "2026-12-18T21:00:22+00:00",
+      "url": "https://www.youtube.com/shorts/jJTpAlohxTs",
+      "thumb": "/assets/videos/jJTpAlohxTs.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "NlIZlehpQu0",
+      "title": "Will Avengers: Doomsday show Doctor Doom's face? \"It's a Doom movie\"",
+      "published": "2026-12-18T15:00:29+00:00",
+      "url": "https://www.youtube.com/shorts/NlIZlehpQu0",
+      "thumb": "/assets/videos/NlIZlehpQu0.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
     {
       "id": "_h3noPc2gFE",
       "title": "Could Avengers: Doomsday be as bad as Madame Web?",
@@ -128,69 +191,6 @@
       "published": "2026-12-15T15:00:14+00:00",
       "url": "https://www.youtube.com/shorts/bcunuxUBgQA",
       "thumb": "/assets/videos/bcunuxUBgQA.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "Hei1u3sdxmM",
-      "title": "Is Spider-Man Hidden in the Doctor Doom Posters? Avengers: Doomsday Theory",
-      "published": "2026-12-14T15:00:05+00:00",
-      "url": "https://www.youtube.com/shorts/Hei1u3sdxmM",
-      "thumb": "/assets/videos/Hei1u3sdxmM.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "6lGyN_3yb0U",
-      "title": "Will the New Avengers survive Avengers: Doomsday? \"There's nothing you can do in this fight\"",
-      "published": "2026-12-13T15:00:37+00:00",
-      "url": "https://www.youtube.com/shorts/6lGyN_3yb0U",
-      "thumb": "/assets/videos/6lGyN_3yb0U.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "dVfxsH07Kl0",
-      "title": "Is Sentry the secret weapon against Doctor Doom in Avengers: Doomsday?",
-      "published": "2026-12-12T15:00:23+00:00",
-      "url": "https://www.youtube.com/shorts/dVfxsH07Kl0",
-      "thumb": "/assets/videos/dVfxsH07Kl0.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "Be815cTPOJQ",
-      "title": "Michael B. Jordan's mother didn't recognize him in Sinners",
-      "published": "2026-12-11T15:00:13+00:00",
-      "url": "https://www.youtube.com/shorts/Be815cTPOJQ",
-      "thumb": "/assets/videos/Be815cTPOJQ.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "MUs6y0WJ9Xo",
-      "title": "Is Stilgar being played in Dune: Part Two? Javier Bardem and religious fanaticism",
-      "published": "2026-12-10T15:00:19+00:00",
-      "url": "https://www.youtube.com/shorts/MUs6y0WJ9Xo",
-      "thumb": "/assets/videos/MUs6y0WJ9Xo.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "uQ-s2vFnXrc",
-      "title": "Was Paul Atreides ever a hero? Dune: Part Three and why Frank Herbert wrote Dune Messiah",
-      "published": "2026-12-09T15:00:27+00:00",
-      "url": "https://www.youtube.com/shorts/uQ-s2vFnXrc",
-      "thumb": "/assets/videos/uQ-s2vFnXrc.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "7WFW8aaEwxs",
-      "title": "Avengers: Doomsday ends with Battleworld? Reed Richards and Secret Wars",
-      "published": "2026-12-08T15:00:36+00:00",
-      "url": "https://www.youtube.com/shorts/7WFW8aaEwxs",
-      "thumb": "/assets/videos/7WFW8aaEwxs.webp",
       "thumbWidth": 405,
       "thumbHeight": 720
     }
