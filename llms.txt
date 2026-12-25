@@ -17,6 +17,7 @@
 
 ## Key essays
 
+- [What uses up an AI agent's single-use card?](https://josephbankole.ca/blog/single-use-card-ai-agent.html): what a single-use payment credential counts (one authorisation at Adyen and Privacy.com, a running total on a Stripe shared payment token, a clock at Prava), what revoking and refunding do to it, and six tests to run before an agent pays with one.
 - [Where should an AI shopping agent's spending limit live?](https://josephbankole.ca/blog/ai-agent-spending-limits.html): AWS AgentCore payments, Emirates NBD, Pine Labs Staq Wallet and Meta's Muse each put the spending limit for an AI shopping agent in a different place (checkout platform, card issuer, prepaid balance, the agent); the units that do not match and six questions to ask before shipping an agent checkout.
 - [Canary-test your lint rules: exit 0 missed a banned phrase](https://josephbankole.ca/blog/canary-test-your-lint-rules.html): a content lint that passed a sentence it bans, the one-sentence canaries that showed why (spelled-out contractions, HTML entities, line breaks), and a per-rule test recipe borrowed from ESLint's RuleTester and mutation testing.
 - [A post stuck in Publishing: when is it safe to rerun?](https://josephbankole.ca/blog/stuck-in-publishing-rerun.html): three scheduled posts stuck in an in-progress state with no deadline, why a missing post does not prove it will never appear, and what to do about duplicates when you control neither side.

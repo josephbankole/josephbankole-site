@@ -5,8 +5,74 @@
   <link>https://josephbankole.ca</link>
   <description>Field notes by Joseph Bankole on payment infrastructure, ISO 20022 migrations and running AI agents in production, written up from the work itself.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 18 Dec 2026 14:09:00 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 14:15:00 GMT</lastBuildDate>
   <atom:link href="https://josephbankole.ca/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>What uses up an AI agent's single-use card?</title>
+    <link>https://josephbankole.ca/blog/single-use-card-ai-agent.html</link>
+    <guid>https://josephbankole.ca/blog/single-use-card-ai-agent.html</guid>
+    <pubDate>Fri, 25 Dec 2026 14:15:00 GMT</pubDate>
+    <description>Single-use credentials for AI agents run out on an authorisation, a running total or a clock. How Adyen, Stripe and Privacy.com count, and what to test.</description>
+    <content:encoded><![CDATA[<p>Say an AI agent buys two things from one shop with a single-use card. The first box leaves the warehouse on Monday, the second on Thursday, and the shop takes payment for each as it ships. Does Thursday&#39;s charge go through?</p>
+
+      <p>The words &ldquo;single use&rdquo; do not tell you. Two launches this week lean on the idea. Checkout.com issues a separate single-use credential for every purchase a shopper approves in Twin, a WhatsApp assistant <a href="#src-1" aria-label="Source 1">[1]</a>, and Prava&#39;s new Commerce API pays with a token that works once, for one merchant and one amount <a href="#src-2" aria-label="Source 2">[2]</a>. Both keep the real card number away from the agent, which is a good reason to want one. Neither announcement mentions split shipments or refunds.</p>
+
+      <p>The issuers and processors that publish their rules count different things: an authorisation, a running total, or a clock.</p>
+
+      <h2>One authorisation</h2>
+
+      <p>Adyen&#39;s help page is the plainest. A single-use card it issues is good for one successful authorisation, and then it is permanently blocked <a href="#src-3" aria-label="Source 3">[3]</a>. A declined attempt leaves it open. A cancelled authorisation or a refund blocks it <a href="#src-3" aria-label="Source 3">[3]</a>.</p>
+
+      <p>So the unit is the shop&#39;s request to the card, and one purchase can contain several of those. The two-box order should work if the shop authorises the full amount once and captures it in parts. Stripe calls this multicapture, and describes it as capturing a payment several times against a single authorisation for orders with more than one shipment <a href="#src-4" aria-label="Source 4">[4]</a>. It needs manual capture and an online card payment <a href="#src-4" aria-label="Source 4">[4]</a>. A shop that asks for a fresh authorisation on Thursday meets a card that was used up on Monday.</p>
+
+      <p>Small checks before the real charge are the other catch. Privacy.com closes its single-use card as soon as a first authorisation above $1 succeeds. If the first one is for $0, or is declined, the card stays open for another 24 hours so that a real charge can follow, and anything after it closes is declined <a href="#src-5" aria-label="Source 5">[5]</a>. That is a written rule for the $0 check, and an issuer whose page never mentions one may not have it.</p>
+
+      <h2>A running total</h2>
+
+      <p>Stripe&#39;s shared payment token, the credential an agent passes to a seller, is counted in money. It stays usable until it expires, the issuer revokes it, or &ldquo;cumulative captured payments&rdquo; reach the maximum amount set on it <a href="#src-6" aria-label="Source 6">[6]</a>. On that wording, two captures that fit under the maximum should both go through.</p>
+
+      <p>The network version, which Stripe calls an agentic token and offers in private preview, puts one kind of limit inside another. The agent&#39;s platform can draw on the same shared token more than once, and each draw returns a cryptogram that is single-use, for a stated amount <a href="#src-7" aria-label="Source 7">[7]</a>. Stripe&#39;s example reserves $20 from a $50 token and leaves $30 to draw <a href="#src-7" aria-label="Source 7">[7]</a>. The parameter to watch is <code>amount_reserved</code>. Leave it out and Stripe reserves everything that remains <a href="#src-7" aria-label="Source 7">[7]</a>, so one missing line turns a token with room for the second box into a token with none.</p>
+
+      <p>Sellers see a third version. A seller that sends the token to another processor can resolve it one time only, and not at all if it has already been used in a Stripe payment <a href="#src-8" aria-label="Source 8">[8]</a>.</p>
+
+      <h2>A clock</h2>
+
+      <p>Prava holds a quote for about 15 minutes, and its token expires within minutes <a href="#src-2" aria-label="Source 2">[2]</a>. The approval sitting behind a payment can last longer. Prava&#39;s developer documentation caps the validity of a one-time mandate at seven days <a href="#src-9" aria-label="Source 9">[9]</a>. An approval that is good until next Friday can sit above a credential that died before lunch, and the user will only remember the approval.</p>
+
+      <h2>Taking it back</h2>
+
+      <p>The stop button has a limit of its own. Revoking a Stripe shared token prevents future draws, but it does not cancel credentials that were already returned, and the documentation tells platforms not to read a successful revoke as proof that those are dead <a href="#src-7" aria-label="Source 7">[7]</a>. A stop pressed between the draw and the charge may arrive too late.</p>
+
+      <p>Refunds split the same way. On Adyen&#39;s definition a refund blocks the card <a href="#src-3" aria-label="Source 3">[3]</a>. On Stripe, a payment made with a shared token is refunded as if the customer&#39;s payment method had been given directly <a href="#src-8" aria-label="Source 8">[8]</a>. If your agent handles returns, find out which of those you have before a customer sends back one item out of two.</p>
+
+      <h2>What to test before you ship</h2>
+
+      <ul>
+        <li>Run the two-box order both ways: one authorisation with two captures, then two authorisations. Write down which one fails, and what the customer sees when it does.</li>
+        <li>Send a $0 check, then the real charge.</li>
+        <li>Draw part of a token, then draw again. If the second draw fails, look for a missing amount on the first.</li>
+        <li>Revoke after the credential has been handed over, then try to charge it.</li>
+        <li>Refund one item of two. Check the state of the card and where the money landed.</li>
+        <li>Let the credential expire while the approval is still valid, and read the message the user gets.</li>
+      </ul>
+
+      <p>Stripe has a sandbox helper that creates a shared token with the currency, maximum and expiry you choose <a href="#src-8" aria-label="Source 8">[8]</a>, so the running-total cases can be tested without a live card. Which party should hold the limit in the first place is a separate question, covered in <a href="https://josephbankole.ca/blog/ai-agent-spending-limits.html">where an AI shopping agent&#39;s spending limit should live</a>, and the week&#39;s launches are in the <a href="https://josephbankole.ca/news/2026-12-25-agentic-commerce.html">25 December brief</a>.</p>
+
+      <p>Start with the two boxes. Your customers will run that one for you by Thursday.</p>
+
+      <h2>Sources</h2>
+      <ol>
+        <li id="src-1">Checkout.com, <a href="https://www.checkout.com/newsroom/checkout-com-and-twin-partner-to-power-agentic-commerce-in-europe">Checkout.com and Twin partner to power agentic commerce in Europe</a>, 22 December 2026</li>
+        <li id="src-2">Prava, <a href="https://www.prava.space/blog/prava-commerce-api">Introducing the Prava Commerce API: agentic checkout at 15,000+ merchants</a>, 23 December 2026</li>
+        <li id="src-3">Adyen Help, <a href="https://help.adyen.com/knowledge/issuing/virtual-cards-and-digital-wallets/how-do-we-define-single-use-vs-multi-use-virtual-cards">How do we define single-use vs multi-use virtual cards</a>, read 25 December 2026</li>
+        <li id="src-4">Stripe documentation, <a href="https://docs.stripe.com/payments/multicapture">Capture a payment multiple times</a>, read 25 December 2026</li>
+        <li id="src-5">Privacy.com support, <a href="https://support.privacy.com/hc/en-us/articles/32724298824215-Single-Use-Cards">Single-Use Cards</a>, read 25 December 2026</li>
+        <li id="src-6">Stripe documentation, <a href="https://docs.stripe.com/issuing/agents/programmatic-checkout">Pay with a Shared Payment Token from an Issuing card</a>, read 25 December 2026</li>
+        <li id="src-7">Stripe documentation, <a href="https://docs.stripe.com/agentic-commerce/concepts/agentic-tokens">Agentic tokens</a>, read 25 December 2026</li>
+        <li id="src-8">Stripe documentation, <a href="https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens">Shared payment tokens</a>, read 25 December 2026</li>
+        <li id="src-9">Prava documentation, <a href="https://docs.prava.space/mcp/tools">MCP tools</a>, read 25 December 2026</li>
+      </ol>]]></content:encoded>
+  </item>
   <item>
     <title>Where should an AI shopping agent's spending limit live?</title>
     <link>https://josephbankole.ca/blog/ai-agent-spending-limits.html</link>
