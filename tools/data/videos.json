@@ -1,8 +1,44 @@
 {
   "schema": "jb-videos/1",
-  "fetchedAt": "2026-12-22T14:06:46Z",
+  "fetchedAt": "2026-12-29T14:02:08Z",
   "channel": "https://www.youtube.com/@jobankole",
   "long": [
+    {
+      "id": "j_hhr9cAvWs",
+      "title": "Avengers: Doomsday Spoiler Review with Bryan: Is It Really the Worst Marvel Movie Ever?",
+      "published": "2026-12-25T17:00:38+00:00",
+      "url": "https://www.youtube.com/watch?v=j_hhr9cAvWs",
+      "thumb": "/assets/videos/j_hhr9cAvWs.webp",
+      "thumbWidth": 800,
+      "thumbHeight": 450
+    },
+    {
+      "id": "QhdHJFkbgk8",
+      "title": "Ridley Scott's Kingdom of Heaven (2005): 3 Reasons I Love the Director's Cut",
+      "published": "2026-12-24T17:00:11+00:00",
+      "url": "https://www.youtube.com/watch?v=QhdHJFkbgk8",
+      "thumb": "/assets/videos/QhdHJFkbgk8.webp",
+      "thumbWidth": 800,
+      "thumbHeight": 450
+    },
+    {
+      "id": "OaRXXr_4LFg",
+      "title": "Avengers: Doomsday Spoiler Review: What Worked and What I Wish We Got",
+      "published": "2026-12-23T17:00:09+00:00",
+      "url": "https://www.youtube.com/watch?v=OaRXXr_4LFg",
+      "thumb": "/assets/videos/OaRXXr_4LFg.webp",
+      "thumbWidth": 800,
+      "thumbHeight": 450
+    },
+    {
+      "id": "2SbWeF0DLw8",
+      "title": "Did Nathan Fielder fall for Elizabeth Holmes? You Can See Everything and the best films of 2026",
+      "published": "2026-12-22T17:00:11+00:00",
+      "url": "https://www.youtube.com/watch?v=2SbWeF0DLw8",
+      "thumb": "/assets/videos/2SbWeF0DLw8.webp",
+      "thumbWidth": 800,
+      "thumbHeight": 450
+    },
     {
       "id": "MQgLUhhVVhU",
       "title": "Avengers: Doomsday Review, No Spoilers: Why I'm Giving It a 6 out of 10",
@@ -47,150 +83,114 @@
       "thumb": "/assets/videos/EY353i_Mrbg.webp",
       "thumbWidth": 800,
       "thumbHeight": 450
-    },
-    {
-      "id": "228NZ7bxK8I",
-      "title": "VisionQuest: What Makes Vision Human? Then Avengers: Doomsday and Robert Pattinson as James Bond",
-      "published": "2026-11-26T17:00:27+00:00",
-      "url": "https://www.youtube.com/watch?v=228NZ7bxK8I",
-      "thumb": "/assets/videos/228NZ7bxK8I.webp",
-      "thumbWidth": 800,
-      "thumbHeight": 450
-    },
-    {
-      "id": "bL1McxOmCBs",
-      "title": "Is Loki the real lead of Avengers: Doomsday? Wanda, Doctor Doom and a tribute to Sir Patrick Stewart",
-      "published": "2026-11-24T17:00:42+00:00",
-      "url": "https://www.youtube.com/watch?v=bL1McxOmCBs",
-      "thumb": "/assets/videos/bL1McxOmCBs.webp",
-      "thumbWidth": 800,
-      "thumbHeight": 450
-    },
-    {
-      "id": "phU5fssf2NA",
-      "title": "Is Tom Cruise's Digger Actually Good? Our Spoiler Review, Then Godzilla Minus Zero and Knives Out",
-      "published": "2026-11-19T17:00:01+00:00",
-      "url": "https://www.youtube.com/watch?v=phU5fssf2NA",
-      "thumb": "/assets/videos/phU5fssf2NA.webp",
-      "thumbWidth": 800,
-      "thumbHeight": 450
-    },
-    {
-      "id": "7b1LEoZBN-k",
-      "title": "Loki, Thor and Franklin Richards: what Avengers: Doomsday could take from Hickman's Secret Wars",
-      "published": "2026-11-17T17:00:01+00:00",
-      "url": "https://www.youtube.com/watch?v=7b1LEoZBN-k",
-      "thumb": "/assets/videos/7b1LEoZBN-k.webp",
-      "thumbWidth": 800,
-      "thumbHeight": 450
     }
   ],
   "shorts": [
+    {
+      "id": "nP6Y64k0Glk",
+      "title": "Avengers: Doomsday spoilers: one of my big questions going in, answered",
+      "published": "2026-12-29T14:00:03+00:00",
+      "url": "https://www.youtube.com/shorts/nP6Y64k0Glk",
+      "thumb": "/assets/videos/nP6Y64k0Glk.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "soUfvdrMPsw",
+      "title": "Avengers: Doomsday is unlike any Marvel movie | No spoilers",
+      "published": "2026-12-28T20:00:33+00:00",
+      "url": "https://www.youtube.com/shorts/soUfvdrMPsw",
+      "thumb": "/assets/videos/soUfvdrMPsw.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "bloytfKZVTs",
+      "title": "Avengers: Secret Wars after Doomsday: Marvel, just film it",
+      "published": "2026-12-28T14:00:02+00:00",
+      "url": "https://www.youtube.com/shorts/bloytfKZVTs",
+      "thumb": "/assets/videos/bloytfKZVTs.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "tyMSPvuS7wM",
+      "title": "Avengers: Doomsday trailers gave away too much | No spoilers",
+      "published": "2026-12-27T20:00:31+00:00",
+      "url": "https://www.youtube.com/shorts/tyMSPvuS7wM",
+      "thumb": "/assets/videos/tyMSPvuS7wM.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "kpGBrjTfDqs",
+      "title": "Avengers: Doomsday review: is it a 7/10 or a 6/10?",
+      "published": "2026-12-27T14:00:11+00:00",
+      "url": "https://www.youtube.com/shorts/kpGBrjTfDqs",
+      "thumb": "/assets/videos/kpGBrjTfDqs.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "sFFenDLPGvk",
+      "title": "Avengers: Doomsday didn't need the X-Men | No spoilers",
+      "published": "2026-12-26T20:00:18+00:00",
+      "url": "https://www.youtube.com/shorts/sFFenDLPGvk",
+      "thumb": "/assets/videos/sFFenDLPGvk.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "7sVmxUpsn0E",
+      "title": "Avengers: Doomsday: Robert Downey Jr. killed it as Doctor Doom",
+      "published": "2026-12-26T14:00:16+00:00",
+      "url": "https://www.youtube.com/shorts/7sVmxUpsn0E",
+      "thumb": "/assets/videos/7sVmxUpsn0E.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "76VIzQxCSUU",
+      "title": "Avengers: Doomsday spoilers: was Ant-Man's recipe a clue?",
+      "published": "2026-12-25T23:00:34+00:00",
+      "url": "https://www.youtube.com/shorts/76VIzQxCSUU",
+      "thumb": "/assets/videos/76VIzQxCSUU.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "2PHpE4dc0P4",
+      "title": "Avengers: Doomsday spoilers: Wanda vs Doctor Doom should have been the fight of the film",
+      "published": "2026-12-24T23:00:07+00:00",
+      "url": "https://www.youtube.com/shorts/2PHpE4dc0P4",
+      "thumb": "/assets/videos/2PHpE4dc0P4.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "zazq6TglWsk",
+      "title": "Is Avengers: Doomsday the worst Marvel movie ever? | Rotten Tomatoes",
+      "published": "2026-12-23T23:00:07+00:00",
+      "url": "https://www.youtube.com/shorts/zazq6TglWsk",
+      "thumb": "/assets/videos/zazq6TglWsk.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "411AhS-ncrg",
+      "title": "Avengers: Doomsday ending explained (spoilers): what it sets up for Secret Wars",
+      "published": "2026-12-22T23:00:33+00:00",
+      "url": "https://www.youtube.com/shorts/411AhS-ncrg",
+      "thumb": "/assets/videos/411AhS-ncrg.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
     {
       "id": "Nwzg28q1CTA",
       "title": "Avengers: Doomsday spoilers: Sue Storm is scary powerful",
       "published": "2026-12-21T23:00:07+00:00",
       "url": "https://www.youtube.com/shorts/Nwzg28q1CTA",
       "thumb": "/assets/videos/Nwzg28q1CTA.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "e70IgPQJQxk",
-      "title": "Avengers: Doomsday: Ian McKellen's Magneto was amazing (no spoilers)",
-      "published": "2026-12-20T20:00:38+00:00",
-      "url": "https://www.youtube.com/shorts/e70IgPQJQxk",
-      "thumb": "/assets/videos/e70IgPQJQxk.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "0HctxSF96JM",
-      "title": "Did the Avengers: Doomsday trailers give too much away? (no spoilers)",
-      "published": "2026-12-20T14:00:24+00:00",
-      "url": "https://www.youtube.com/shorts/0HctxSF96JM",
-      "thumb": "/assets/videos/0HctxSF96JM.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "duf6ES-mnDU",
-      "title": "Avengers: Doomsday review (no spoilers): I give it a 6 out of 10",
-      "published": "2026-12-19T20:00:23+00:00",
-      "url": "https://www.youtube.com/shorts/duf6ES-mnDU",
-      "thumb": "/assets/videos/duf6ES-mnDU.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "9okVV9RQcSI",
-      "title": "Avengers: Doomsday vs Multiverse of Madness: Sam Raimi made the better incursion movie",
-      "published": "2026-12-19T14:00:08+00:00",
-      "url": "https://www.youtube.com/shorts/9okVV9RQcSI",
-      "thumb": "/assets/videos/9okVV9RQcSI.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "jJTpAlohxTs",
-      "title": "Will Avengers: Doomsday be any good? It's just a superhero movie",
-      "published": "2026-12-18T21:00:22+00:00",
-      "url": "https://www.youtube.com/shorts/jJTpAlohxTs",
-      "thumb": "/assets/videos/jJTpAlohxTs.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "NlIZlehpQu0",
-      "title": "Will Avengers: Doomsday show Doctor Doom's face? \"It's a Doom movie\"",
-      "published": "2026-12-18T15:00:29+00:00",
-      "url": "https://www.youtube.com/shorts/NlIZlehpQu0",
-      "thumb": "/assets/videos/NlIZlehpQu0.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "_h3noPc2gFE",
-      "title": "Could Avengers: Doomsday be as bad as Madame Web?",
-      "published": "2026-12-18T03:00:35+00:00",
-      "url": "https://www.youtube.com/shorts/_h3noPc2gFE",
-      "thumb": "/assets/videos/_h3noPc2gFE.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "KyxFIwtytNI",
-      "title": "Why can't Marvel make a film that looks like Dune? Avengers: Doomsday",
-      "published": "2026-12-17T21:00:08+00:00",
-      "url": "https://www.youtube.com/shorts/KyxFIwtytNI",
-      "thumb": "/assets/videos/KyxFIwtytNI.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "w9hn3mfK6cU",
-      "title": "Is Robert Downey Jr.'s Doctor Doom the MCU's Tony Stark? (Avengers: Doomsday)",
-      "published": "2026-12-17T15:00:09+00:00",
-      "url": "https://www.youtube.com/shorts/w9hn3mfK6cU",
-      "thumb": "/assets/videos/w9hn3mfK6cU.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "UdnTKX_QbTE",
-      "title": "How Avengers: Doomsday gets to Secret Wars, Battleworld and God Emperor Doom",
-      "published": "2026-12-16T15:00:24+00:00",
-      "url": "https://www.youtube.com/shorts/UdnTKX_QbTE",
-      "thumb": "/assets/videos/UdnTKX_QbTE.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "bcunuxUBgQA",
-      "title": "Tobey Maguire working for Doctor Doom in Avengers: Doomsday?",
-      "published": "2026-12-15T15:00:14+00:00",
-      "url": "https://www.youtube.com/shorts/bcunuxUBgQA",
-      "thumb": "/assets/videos/bcunuxUBgQA.webp",
       "thumbWidth": 405,
       "thumbHeight": 720
     }
