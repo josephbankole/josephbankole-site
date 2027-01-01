@@ -5,8 +5,52 @@
   <link>https://josephbankole.ca</link>
   <description>Field notes by Joseph Bankole on payment infrastructure, ISO 20022 migrations and running AI agents in production, written up from the work itself.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 25 Dec 2026 14:15:00 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 14:06:00 GMT</lastBuildDate>
   <atom:link href="https://josephbankole.ca/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>When does a price change void an AI agent's approval?</title>
+    <link>https://josephbankole.ca/blog/ai-agent-payment-approval.html</link>
+    <guid>https://josephbankole.ca/blog/ai-agent-payment-approval.html</guid>
+    <pubDate>Fri, 01 Jan 2027 14:06:00 GMT</pubDate>
+    <description>Shipping gets added after the customer says yes to an AI agent. What EU payment rules, AWS, AP2 and Korea's regulator say happens to the approval.</description>
+    <content:encoded><![CDATA[<p>A customer tells an AI agent to buy one returnable item for no more than 10,000 yen, shipping included. The agent finds one at 9,800 yen. Just before checkout the shop adds 800 yen for shipping, the agent fails to notice, and the order goes through at 10,600. The example comes from a white paper the Japan Personal AI Forum published on 25 December. The forum wants Japan&rsquo;s government to say how current law treats a case like it, and it wants the customer asked again whenever the price moves at the last moment <a href="#src-1" aria-label="Source 1">[1]</a>.</p>
+      <p>European payments people have met a version of this before, with groceries.</p>
+      <h2>The grocery answer</h2>
+      <p>EU rules on strong customer authentication tie an approval to an amount and a payee. Under Article 5 of the technical standards, &ldquo;any change to the amount or the payee results in the invalidation of the authentication code generated&rdquo; <a href="#src-2" aria-label="Source 2">[2]</a>. The trade calls this dynamic linking.</p>
+      <p>Online supermarkets do not fit it neatly. The customer pays at night, somebody weighs the order at four in the morning, and the final figure moves. So the European Banking Authority was asked whether the final amount could differ from the one the customer had authenticated <a href="#src-2" aria-label="Source 2">[2]</a>.</p>
+      <p>Its answer depends on what was known at the time. If the exact amount is known in advance, the final amount has to be the same. For a card payment where it is not known, the customer agrees to a figure and the final amount can come in at or below it with no second check. If it comes in above, the customer&rsquo;s bank must authenticate the final amount or decline <a href="#src-2" aria-label="Source 2">[2]</a>.</p>
+      <p>Batches get the same treatment. Adding, removing or changing a single account number in a batch of payments voids the approval for the batch <a href="#src-3" aria-label="Source 3">[3]</a>.</p>
+      <p>Run the Japanese order through that logic and it stops at the shipping charge. The customer agreed to a maximum of 10,000 and the bill was 10,600, so somebody has to ask again. The EBA was writing about banks and cards, and its answer does not mention agents, but an agent builder can borrow the rule as it stands.</p>
+      <h2>What the agent platforms do with it</h2>
+      <p>AWS starts strict. In AgentCore payments the buyer approves an exact cart, and if the cart changes the buyer must approve again. The service signs a record of the merchant, the item count and the total, and no payment can start without a matching record <a href="#src-4" aria-label="Source 4">[4]</a>. There is a looser setting, available with Stripe at launch, where the shopper pre-approves purchases up to a set amount and the merchant charges later without asking <a href="#src-4" aria-label="Source 4">[4]</a>.</p>
+      <p>Shopify&rsquo;s version for dots, OpenAI&rsquo;s personal agent, gives the customer a choice. They can approve each purchase, or approve a spending limit, how often it resets, the store and a payment method, after which dots buys within the limit without asking <a href="#src-5" aria-label="Source 5">[5]</a>. The seller cannot tell which happened. Shopify&rsquo;s help page says the admin does not show whether an order was approved at the time of purchase or in advance <a href="#src-5" aria-label="Source 5">[5]</a>.</p>
+      <p>The Agent Payments Protocol (AP2), which Google started, writes both cases down as data. A closed payment mandate names one payee and one amount, and is tied to one checkout by a hash <a href="#src-6" aria-label="Source 6">[6]</a>. An open mandate carries constraints, such as an amount range, a list of allowed payees or a budget, and the agent signs the closed one itself when it finds a checkout that fits <a href="#src-6" aria-label="Source 6">[6]</a> <a href="#src-7" aria-label="Source 7">[7]</a>. The checks that compare the two have to run in deterministic code, whatever the agent is built on <a href="#src-7" aria-label="Source 7">[7]</a>.</p>
+      <p>South Korea&rsquo;s pilot, due this quarter, allows no standing approval. The user must approve the final terms, including the product, the merchant and the amount, and the financial regulator says prior or blanket consent cannot stand in for that <a href="#src-8" aria-label="Source 8">[8]</a>.</p>
+      <h2>What to store when the customer says yes</h2>
+      <p>In the forum&rsquo;s example the limit is a sentence the customer said to an agent, and nothing at the checkout compares it with the bill. If you are building the agent or the checkout, store the limit where the payment code can read it, along with a few other things.</p>
+      <ul>
+        <li>Write the maximum as a number with a currency, and a flag for whether it includes shipping and tax. &ldquo;Under 10,000&rdquo; in a transcript cannot be checked by a payment service.</li>
+        <li>Write the payee as an identifier. A marketplace and the seller trading on it can share a page and be two different payees.</li>
+        <li>Record whether the approval was for one exact cart or for a limit. Shopify&rsquo;s sellers cannot see that today, and it will be the first question in a dispute.</li>
+        <li>Put an expiry on it. AP2 recommends the shortest one that still lets the agent finish the task <a href="#src-7" aria-label="Source 7">[7]</a>.</li>
+        <li>Compare the final amount with the stored maximum in ordinary code, after shipping and tax are added and immediately before the charge.</li>
+        <li>Decide what a breach does. The EBA&rsquo;s two options, ask again or decline, are both easy to explain to a customer.</li>
+      </ul>
+      <p>Then test it with the forum&rsquo;s numbers: a maximum of 10,000, an item at 9,800 and a late charge of 800. Run it again with a late charge of 200, which should pass, and with 201, which should not. Change the payee and leave the amount alone. Let the approval expire between the cart and the charge.</p>
+      <p>Two neighbouring questions have their own pages: <a class="inline-link" href="https://josephbankole.ca/blog/ai-agent-spending-limits.html">where the spending limit should live</a>, and <a class="inline-link" href="https://josephbankole.ca/blog/single-use-card-ai-agent.html">what uses up a single-use card</a> once the approval has been given.</p>
+      <p>The forum plans to settle its proposals by the end of January <a href="#src-9" aria-label="Source 9">[9]</a>. South Korea&rsquo;s payment protocol for agents is due for testing with 16 companies by February <a href="#src-10" aria-label="Source 10">[10]</a>, and a shop that adds its shipping last would be a good one to put in it.</p>
+<h2>Sources</h2>
+<ol><li id="src-1"><a href="https://www.techno-edge.net/article/2026/12/25/6174.html" target="_blank" rel="noopener">TechnoEdge, report on the Japan Personal AI Forum&rsquo;s proposals for mistaken AI orders (in Japanese), 25 December 2026, read 29 December 2026</a></li>
+        <li id="src-2"><a href="https://www.eba.europa.eu/single-rule-book-qa/qna/view/publicId/2020_5133" target="_blank" rel="noopener">European Banking Authority, Q&A 2020_5133 on dynamic linking where the final amount changes, read 1 January 2027</a></li>
+        <li id="src-3"><a href="https://www.eba.europa.eu/single-rule-book-qa/qna/view/publicId/2018_4435" target="_blank" rel="noopener">European Banking Authority, Q&A 2018_4435 on dynamic linking for batch payments, read 1 January 2027</a></li>
+        <li id="src-4"><a href="https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay" target="_blank" rel="noopener">AWS Machine Learning Blog, AgentCore payments now supports agentic commerce, with Stripe, PayPal and Amazon Pay, 9 December 2026</a></li>
+        <li id="src-5"><a href="https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/chatgpt" target="_blank" rel="noopener">Shopify Help Center, selling on ChatGPT, section on shopping in dots, read 1 January 2027</a></li>
+        <li id="src-6"><a href="https://ap2-protocol.org/ap2/payment_mandate/" target="_blank" rel="noopener">Agent Payments Protocol documentation, Payment Mandate, read 1 January 2027</a></li>
+        <li id="src-7"><a href="https://ap2-protocol.org/ap2/specification/" target="_blank" rel="noopener">Agent Payments Protocol documentation, specification v0.2, read 1 January 2027</a></li>
+        <li id="src-8"><a href="https://en.sedaily.com/finance/2026/12/30/ai-agents-must-get-user-approval-for-each-transfer-payment" target="_blank" rel="noopener">Seoul Economic Daily, AI Agents Must Get User Approval for Each Transfer, Payment, 30 December 2026</a></li>
+        <li id="src-9"><a href="https://prtimes.com/main/html/rd/p/000000004.000186325.html" target="_blank" rel="noopener">Japan Personal AI Forum via PR TIMES, release on its Personal AI White Paper 2026 (in Japanese), 25 December 2026, read 29 December 2026</a></li>
+        <li id="src-10"><a href="https://www.khan.co.kr/en/article/202612301525017/" target="_blank" rel="noopener">The Kyunghyang Shinmun, AI to handle bank transfers and payments for users, 30 December 2026</a></li></ol>]]></content:encoded>
+  </item>
   <item>
     <title>What uses up an AI agent's single-use card?</title>
     <link>https://josephbankole.ca/blog/single-use-card-ai-agent.html</link>
