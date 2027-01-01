@@ -1,6 +1,6 @@
 {
   "schema": "jb-videos/1",
-  "fetchedAt": "2026-12-29T14:02:08Z",
+  "fetchedAt": "2027-01-01T14:05:59Z",
   "channel": "https://www.youtube.com/@jobankole",
   "long": [
     {
@@ -87,6 +87,60 @@
   ],
   "shorts": [
     {
+      "id": "HII7zHh50hI",
+      "title": "Avengers: Doomsday spoilers: did Marvel waste Kang?",
+      "published": "2027-01-01T14:00:04+00:00",
+      "url": "https://www.youtube.com/shorts/HII7zHh50hI",
+      "thumb": "/assets/videos/HII7zHh50hI.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "FAq9yKwgFq4",
+      "title": "Was Avengers: Doomsday too much fan service? | No spoilers",
+      "published": "2026-12-31T20:00:39+00:00",
+      "url": "https://www.youtube.com/shorts/FAq9yKwgFq4",
+      "thumb": "/assets/videos/FAq9yKwgFq4.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "M0yQewtaCKM",
+      "title": "Did Avengers: Doomsday need the Thunderbolts*? (spoilers)",
+      "published": "2026-12-31T14:00:32+00:00",
+      "url": "https://www.youtube.com/shorts/M0yQewtaCKM",
+      "thumb": "/assets/videos/M0yQewtaCKM.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "AbisUCoasyA",
+      "title": "Avengers: Doomsday spoilers: who's right before Secret Wars?",
+      "published": "2026-12-30T20:00:11+00:00",
+      "url": "https://www.youtube.com/shorts/AbisUCoasyA",
+      "thumb": "/assets/videos/AbisUCoasyA.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "M3J8WdDQBRI",
+      "title": "Is Magneto the good guy in Avengers: Doomsday? (spoilers)",
+      "published": "2026-12-30T14:00:03+00:00",
+      "url": "https://www.youtube.com/shorts/M3J8WdDQBRI",
+      "thumb": "/assets/videos/M3J8WdDQBRI.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
+      "id": "6dLwsRys_P4",
+      "title": "Is Avengers: Doomsday a great comic book movie? | No spoilers",
+      "published": "2026-12-29T20:00:19+00:00",
+      "url": "https://www.youtube.com/shorts/6dLwsRys_P4",
+      "thumb": "/assets/videos/6dLwsRys_P4.webp",
+      "thumbWidth": 405,
+      "thumbHeight": 720
+    },
+    {
       "id": "nP6Y64k0Glk",
       "title": "Avengers: Doomsday spoilers: one of my big questions going in, answered",
       "published": "2026-12-29T14:00:03+00:00",
@@ -137,60 +191,6 @@
       "published": "2026-12-26T20:00:18+00:00",
       "url": "https://www.youtube.com/shorts/sFFenDLPGvk",
       "thumb": "/assets/videos/sFFenDLPGvk.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "7sVmxUpsn0E",
-      "title": "Avengers: Doomsday: Robert Downey Jr. killed it as Doctor Doom",
-      "published": "2026-12-26T14:00:16+00:00",
-      "url": "https://www.youtube.com/shorts/7sVmxUpsn0E",
-      "thumb": "/assets/videos/7sVmxUpsn0E.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "76VIzQxCSUU",
-      "title": "Avengers: Doomsday spoilers: was Ant-Man's recipe a clue?",
-      "published": "2026-12-25T23:00:34+00:00",
-      "url": "https://www.youtube.com/shorts/76VIzQxCSUU",
-      "thumb": "/assets/videos/76VIzQxCSUU.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "2PHpE4dc0P4",
-      "title": "Avengers: Doomsday spoilers: Wanda vs Doctor Doom should have been the fight of the film",
-      "published": "2026-12-24T23:00:07+00:00",
-      "url": "https://www.youtube.com/shorts/2PHpE4dc0P4",
-      "thumb": "/assets/videos/2PHpE4dc0P4.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "zazq6TglWsk",
-      "title": "Is Avengers: Doomsday the worst Marvel movie ever? | Rotten Tomatoes",
-      "published": "2026-12-23T23:00:07+00:00",
-      "url": "https://www.youtube.com/shorts/zazq6TglWsk",
-      "thumb": "/assets/videos/zazq6TglWsk.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "411AhS-ncrg",
-      "title": "Avengers: Doomsday ending explained (spoilers): what it sets up for Secret Wars",
-      "published": "2026-12-22T23:00:33+00:00",
-      "url": "https://www.youtube.com/shorts/411AhS-ncrg",
-      "thumb": "/assets/videos/411AhS-ncrg.webp",
-      "thumbWidth": 405,
-      "thumbHeight": 720
-    },
-    {
-      "id": "Nwzg28q1CTA",
-      "title": "Avengers: Doomsday spoilers: Sue Storm is scary powerful",
-      "published": "2026-12-21T23:00:07+00:00",
-      "url": "https://www.youtube.com/shorts/Nwzg28q1CTA",
-      "thumb": "/assets/videos/Nwzg28q1CTA.webp",
       "thumbWidth": 405,
       "thumbHeight": 720
     }
